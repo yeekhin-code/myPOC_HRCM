@@ -297,6 +297,15 @@ const ReviewForm: React.FC = () => {
                   </div>
                 </div>
 
+                {app.candidateInfo.coverLetter && (
+                  <div className="border-t pt-6">
+                    <h3 className="text-lg font-semibold text-gray-800 mb-4">Cover Letter</h3>
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <p className="text-gray-700 whitespace-pre-wrap">{app.candidateInfo.coverLetter}</p>
+                    </div>
+                  </div>
+                )}
+
                 <div className="border-t pt-6">
                   <h3 className="text-lg font-semibold text-gray-800 mb-4">Application Information</h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -73,6 +73,7 @@ export interface CandidateInfo {
   portfolio?: string;
   expectedSalary?: string;
   noticePeriod?: string;
+  coverLetter?: string;
 }
 
 export interface Application {

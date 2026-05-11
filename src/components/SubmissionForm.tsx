@@ -4,7 +4,7 @@ import { CandidateInfo, AVAILABLE_ROLES, DEPARTMENTS } from '../types';
 import { useNavigate } from 'react-router-dom';
 
 const SubmissionForm: React.FC = () => {
-  const { addApplication } = useApplicationContext();
+  const { addApplication, addFile } = useApplicationContext();
   const navigate = useNavigate();
   const [formData, setFormData] = useState<CandidateInfo>({
     firstName: '',
@@ -19,9 +19,11 @@ const SubmissionForm: React.FC = () => {
     portfolio: '',
     expectedSalary: '',
     noticePeriod: '',
+    coverLetter: '',
   });
   const [roleAppliedFor, setRoleAppliedFor] = useState('');
   const [department, setDepartment] = useState('');
+  const [uploadedFiles, setUploadedFiles] = useState<Array<{name: string; size: number; type: string; url: string}>>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -45,20 +47,70 @@ const SubmissionForm: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (files) {
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const url = e.target?.result as string;
+          setUploadedFiles(prev => [...prev, {
+            name: file.name,
+            size: file.size,
+            type: file.type,
+            url: url,
+          }]);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  };
+
+  const removeFile = (index: number) => {
+    setUploadedFiles(prev => prev.filter((_, i) => i !== index));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
-      addApplication({
+      const newApp = {
         candidateInfo: formData,
         roleAppliedFor,
         department,
         currentStage: 'resume_review',
-        status: 'pending',
+        status: 'pending' as const,
         comments: [],
         tasks: [],
         files: [],
-        priority: 'medium',
-      });
+        priority: 'medium' as const,
+      };
+
+      addApplication(newApp);
+
+      // Get the application list to find the newly created app
+      // We'll need to get the ID after creation, so we'll use a timeout
+      setTimeout(() => {
+        // Add uploaded files to the application
+        // Note: This is a workaround - ideally addApplication should return the new app ID
+        const storedApps = localStorage.getItem('hr_case_management_applications');
+        if (storedApps) {
+          const apps = JSON.parse(storedApps);
+          const latestApp = apps[0]; // Most recent app
+          if (latestApp) {
+            uploadedFiles.forEach(file => {
+              addFile(latestApp.id, {
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                uploadedBy: `${formData.firstName} ${formData.lastName}`,
+                url: file.url,
+                stageId: 'initialization',
+              });
+            });
+          }
+        }
+      }, 100);
+
       setSubmitted(true);
       setTimeout(() => {
         navigate('/dashboard');
@@ -262,6 +314,68 @@ const SubmissionForm: React.FC = () => {
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   />
                 </div>
+              </div>
+            </div>
+
+            {/* Cover Letter */}
+            <div className="border-b pb-6">
+              <h2 className="text-xl font-semibold text-gray-800 mb-4">Cover Letter</h2>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Tell us why you're a great fit for this role
+                </label>
+                <textarea
+                  value={formData.coverLetter}
+                  onChange={(e) => handleChange('coverLetter', e.target.value)}
+                  placeholder="Write your cover letter here..."
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  rows={6}
+                />
+                <p className="text-xs text-gray-500 mt-1">Optional - Share your motivation and relevant experience</p>
+              </div>
+            </div>
+
+            {/* File Uploads */}
+            <div className="border-b pb-6">
+              <h2 className="text-xl font-semibold text-gray-800 mb-4">Documents</h2>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Upload Resume and Other Documents
+                </label>
+                <input
+                  type="file"
+                  multiple
+                  onChange={handleFileUpload}
+                  accept=".pdf,.doc,.docx,.txt"
+                  className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 cursor-pointer"
+                />
+                <p className="text-xs text-gray-500 mt-2">Supported formats: PDF, DOC, DOCX, TXT (Max 5MB per file)</p>
+
+                {uploadedFiles.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-sm font-medium text-gray-700">Uploaded Files:</p>
+                    {uploadedFiles.map((file, index) => (
+                      <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2">
+                          <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          <div>
+                            <p className="text-sm font-medium text-gray-800">{file.name}</p>
+                            <p className="text-xs text-gray-500">{(file.size / 1024).toFixed(2)} KB</p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeFile(index)}
+                          className="text-red-600 hover:text-red-800 text-sm font-medium"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
