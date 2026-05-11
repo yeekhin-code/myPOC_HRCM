@@ -24,6 +24,7 @@ const ReviewForm: React.FC = () => {
     title: '',
     assignedTo: '',
     dueDate: '',
+    stageId: '' as StageType | '',
   });
 
   if (!selectedApplication) {
@@ -58,7 +59,7 @@ const ReviewForm: React.FC = () => {
   };
 
   const handleAddTask = () => {
-    if (newTask.title.trim() && newTask.assignedTo) {
+    if (newTask.title.trim() && newTask.assignedTo && newTask.stageId) {
       const employee = MOCK_EMPLOYEES.find(e => e.id === newTask.assignedTo);
       if (employee) {
         addTask(app.id, {
@@ -67,9 +68,9 @@ const ReviewForm: React.FC = () => {
           assignedToRole: employee.role,
           dueDate: newTask.dueDate ? new Date(newTask.dueDate) : undefined,
           completed: false,
-          stageId: app.currentStage,
+          stageId: newTask.stageId as StageType,
         });
-        setNewTask({ title: '', assignedTo: '', dueDate: '' });
+        setNewTask({ title: '', assignedTo: '', dueDate: '', stageId: '' });
       }
     }
   };
@@ -392,7 +393,7 @@ const ReviewForm: React.FC = () => {
               <div className="space-y-4">
                 <div className="bg-gray-50 rounded-lg p-4">
                   <label className="block text-sm font-medium text-gray-700 mb-2">Create New Task</label>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                     <input
                       type="text"
                       value={newTask.title}
@@ -412,20 +413,38 @@ const ReviewForm: React.FC = () => {
                         </option>
                       ))}
                     </select>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <select
+                      value={newTask.stageId}
+                      onChange={(e) => setNewTask(prev => ({ ...prev, stageId: e.target.value as StageType | '' }))}
+                      className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    >
+                      <option value="">Assign to stage...</option>
+                      {STAGE_CONFIGS.filter(s => s.category !== 'final_status').map(stage => (
+                        <option key={stage.id} value={stage.id}>
+                          {stage.name} {stage.optional ? '(optional)' : ''}
+                        </option>
+                      ))}
+                    </select>
                     <input
                       type="date"
                       value={newTask.dueDate}
                       onChange={(e) => setNewTask(prev => ({ ...prev, dueDate: e.target.value }))}
+                      placeholder="Due date (optional)"
                       className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                     />
                   </div>
                   <button
                     onClick={handleAddTask}
-                    disabled={!newTask.title.trim() || !newTask.assignedTo}
-                    className="mt-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+                    disabled={!newTask.title.trim() || !newTask.assignedTo || !newTask.stageId}
+                    className="mt-3 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
                   >
                     Create Task
                   </button>
+                  {(!newTask.title.trim() || !newTask.assignedTo || !newTask.stageId) && (
+                    <p className="text-xs text-gray-500 mt-2">* Task title, assignee, and stage are required</p>
+                  )}
                 </div>
 
                 <div className="space-y-3">

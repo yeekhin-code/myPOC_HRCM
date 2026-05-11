@@ -52,12 +52,25 @@ export interface FileUpload {
   stageId: StageType;
 }
 
+export interface Interview {
+  id: string;
+  stageId: StageType;
+  scheduledDate: Date;
+  duration: number; // in minutes
+  interviewers: string[];
+  location?: string;
+  meetingLink?: string;
+  notes?: string;
+  createdAt: Date;
+}
+
 export interface StageProgress {
   stageId: StageType;
   status: 'not_started' | 'in_progress' | 'completed' | 'skipped';
   completedAt?: Date;
   completedBy?: string;
   notes?: string;
+  interview?: Interview;
 }
 
 export interface CandidateInfo {

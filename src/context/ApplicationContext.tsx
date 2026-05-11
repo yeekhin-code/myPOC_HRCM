@@ -7,6 +7,7 @@ import {
   StageProgress,
   StageType,
   CandidateInfo,
+  Interview,
   STAGE_CONFIGS,
 } from '../types';
 
@@ -21,6 +22,7 @@ interface ApplicationContextType {
   updateTask: (applicationId: string, taskId: string, updates: Partial<Task>) => void;
   addFile: (applicationId: string, file: Omit<FileUpload, 'id' | 'uploadedAt'>) => void;
   updateStageProgress: (applicationId: string, stageId: StageType, status: StageProgress['status'], notes?: string) => void;
+  scheduleInterview: (applicationId: string, stageId: StageType, interview: Omit<Interview, 'id' | 'createdAt' | 'stageId'>) => void;
   moveToStage: (applicationId: string, stageId: StageType) => void;
   deleteApplication: (id: string) => void;
 }
@@ -53,6 +55,11 @@ export const ApplicationProvider: React.FC<{ children: ReactNode }> = ({ childre
           stageProgress: app.stageProgress.map(sp => ({
             ...sp,
             completedAt: sp.completedAt ? new Date(sp.completedAt) : undefined,
+            interview: sp.interview ? {
+              ...sp.interview,
+              scheduledDate: new Date(sp.interview.scheduledDate),
+              createdAt: new Date(sp.interview.createdAt),
+            } : undefined,
           })),
         }));
         setApplications(applicationsWithDates);
@@ -168,6 +175,29 @@ export const ApplicationProvider: React.FC<{ children: ReactNode }> = ({ childre
     }
   };
 
+  const scheduleInterview = (
+    applicationId: string,
+    stageId: StageType,
+    interviewData: Omit<Interview, 'id' | 'createdAt' | 'stageId'>
+  ) => {
+    const app = applications.find(a => a.id === applicationId);
+    if (app) {
+      const newInterview: Interview = {
+        ...interviewData,
+        id: generateId(),
+        stageId,
+        createdAt: new Date(),
+      };
+
+      const updatedProgress = app.stageProgress.map(sp =>
+        sp.stageId === stageId
+          ? { ...sp, interview: newInterview }
+          : sp
+      );
+      updateApplication(applicationId, { stageProgress: updatedProgress });
+    }
+  };
+
   const moveToStage = (applicationId: string, stageId: StageType) => {
     updateApplication(applicationId, { currentStage: stageId });
   };
@@ -192,6 +222,7 @@ export const ApplicationProvider: React.FC<{ children: ReactNode }> = ({ childre
         updateTask,
         addFile,
         updateStageProgress,
+        scheduleInterview,
         moveToStage,
         deleteApplication,
       }}

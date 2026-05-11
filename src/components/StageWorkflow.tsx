@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Application, STAGE_CONFIGS, StageType, StageProgress } from '../types';
 import { useApplicationContext } from '../context/ApplicationContext';
+import InterviewScheduler from './InterviewScheduler';
 
 interface StageWorkflowProps {
   application: Application;
@@ -10,6 +11,8 @@ const StageWorkflow: React.FC<StageWorkflowProps> = ({ application }) => {
   const { updateStageProgress, moveToStage, updateApplication, addComment } = useApplicationContext();
   const [selectedStage, setSelectedStage] = useState<StageType>(application.currentStage);
   const [stageNotes, setStageNotes] = useState('');
+  const [showInterviewScheduler, setShowInterviewScheduler] = useState(false);
+  const [schedulingStageId, setSchedulingStageId] = useState<StageType | null>(null);
   const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({
     initialization: false, // Expanded by default
     hr_review: false, // Expanded by default
@@ -69,6 +72,17 @@ const StageWorkflow: React.FC<StageWorkflowProps> = ({ application }) => {
   // Get tasks for a specific stage
   const getStageTasks = (stageId: StageType) => {
     return application.tasks.filter(task => task.stageId === stageId);
+  };
+
+  // Check if stage is an interview stage
+  const isInterviewStage = (stageId: StageType): boolean => {
+    return stageId === 'phone_screening' || stageId === 'manager_interview_1' || stageId === 'manager_interview_2';
+  };
+
+  // Handle opening interview scheduler
+  const handleScheduleInterview = (stageId: StageType) => {
+    setSchedulingStageId(stageId);
+    setShowInterviewScheduler(true);
   };
 
   const handleStageAction = (stageId: StageType, action: 'complete' | 'skip' | 'start' | 'revisit') => {
@@ -312,6 +326,47 @@ const StageWorkflow: React.FC<StageWorkflowProps> = ({ application }) => {
                               </div>
                             )}
 
+                            {/* Display Scheduled Interview */}
+                            {isInterviewStage(stage.id) && status.interview && (
+                              <div className="ml-11 mt-2 bg-green-50 border border-green-200 rounded p-3">
+                                <div className="flex items-start justify-between">
+                                  <div className="flex-1">
+                                    <p className="text-xs font-semibold text-green-800 mb-2 flex items-center gap-2">
+                                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                      </svg>
+                                      Interview Scheduled
+                                    </p>
+                                    <div className="space-y-1 text-xs text-gray-700">
+                                      <p><strong>Date & Time:</strong> {status.interview.scheduledDate.toLocaleString()}</p>
+                                      <p><strong>Duration:</strong> {status.interview.duration} minutes</p>
+                                      <p><strong>Interviewers:</strong> {status.interview.interviewers.join(', ')}</p>
+                                      {status.interview.location && (
+                                        <p><strong>Location:</strong> {status.interview.location}</p>
+                                      )}
+                                      {status.interview.meetingLink && (
+                                        <p>
+                                          <strong>Meeting Link:</strong>{' '}
+                                          <a href={status.interview.meetingLink} target="_blank" rel="noopener noreferrer" className="text-green-600 hover:underline">
+                                            Join Meeting
+                                          </a>
+                                        </p>
+                                      )}
+                                      {status.interview.notes && (
+                                        <p><strong>Notes:</strong> {status.interview.notes}</p>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <button
+                                    onClick={() => handleScheduleInterview(stage.id)}
+                                    className="text-xs text-green-600 hover:text-green-800 font-medium"
+                                  >
+                                    Reschedule
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
                             {status.completedAt && (
                               <p className="text-xs text-gray-500 ml-11 mt-2">
                                 Completed on {status.completedAt.toLocaleString()}
@@ -353,6 +408,17 @@ const StageWorkflow: React.FC<StageWorkflowProps> = ({ application }) => {
 
                                 {status.status === 'in_progress' && (
                                   <>
+                                    {isInterviewStage(stage.id) && !status.interview && (
+                                      <button
+                                        onClick={() => handleScheduleInterview(stage.id)}
+                                        className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm flex items-center gap-2"
+                                      >
+                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        Schedule
+                                      </button>
+                                    )}
                                     <button
                                       onClick={() => handleStageAction(stage.id, 'complete')}
                                       className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm"
@@ -453,6 +519,18 @@ const StageWorkflow: React.FC<StageWorkflowProps> = ({ application }) => {
           </div>
         </div>
       </div>
+
+      {/* Interview Scheduler Modal */}
+      {showInterviewScheduler && schedulingStageId && (
+        <InterviewScheduler
+          applicationId={application.id}
+          stageId={schedulingStageId}
+          onClose={() => {
+            setShowInterviewScheduler(false);
+            setSchedulingStageId(null);
+          }}
+        />
+      )}
     </div>
   );
 };

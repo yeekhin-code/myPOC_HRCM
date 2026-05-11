@@ -1,0 +1,67 @@
+2026-05-11T07:50:05.941Z [DEBUG] [LSP MANAGER] initializeLspServerManager() called
+2026-05-11T07:50:05.941Z [DEBUG] [LSP MANAGER] Created manager instance, state=pending
+2026-05-11T07:50:05.941Z [DEBUG] [LSP MANAGER] Starting async initialization (generation 1)
+2026-05-11T07:50:05.952Z [DEBUG] [STARTUP] Loading MCP configs...
+2026-05-11T07:50:05.953Z [DEBUG] Found 0 plugins (0 enabled, 0 disabled)
+2026-05-11T07:50:05.954Z [DEBUG] Total LSP servers loaded: 0
+2026-05-11T07:50:05.954Z [DEBUG] [LSP SERVER MANAGER] getAllLspServers returned 0 server(s)
+2026-05-11T07:50:05.954Z [DEBUG] LSP manager initialized with 0 servers
+2026-05-11T07:50:05.954Z [DEBUG] LSP server manager initialized successfully
+2026-05-11T07:50:05.954Z [DEBUG] LSP notification handlers registered successfully for all 0 server(s)
+2026-05-11T07:50:05.954Z [DEBUG] [STARTUP] MCP configs loaded in 2ms
+2026-05-11T07:50:05.964Z [DEBUG] [STARTUP] Running setup()...
+2026-05-11T07:50:05.976Z [DEBUG] Stats cache is up to date
+2026-05-11T07:50:06.257Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/home/node/.claude/skills, project=[/home/node/txai-projects/project/.claude/skills]
+2026-05-11T07:50:06.553Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-05-11T07:50:06.782Z [DEBUG] Writing to temp file: /home/node/.claude/todos/58fe65d5-f24f-44d5-8348-a59a186c128b-agent-58fe65d5-f24f-44d5-8348-a59a186c128b.json.tmp.10313.1778485806782
+2026-05-11T07:50:06.786Z [DEBUG] Temp file written successfully, size: 2 bytes
+2026-05-11T07:50:06.786Z [DEBUG] Renaming /home/node/.claude/todos/58fe65d5-f24f-44d5-8348-a59a186c128b-agent-58fe65d5-f24f-44d5-8348-a59a186c128b.json.tmp.10313.1778485806782 to /home/node/.claude/todos/58fe65d5-f24f-44d5-8348-a59a186c128b-agent-58fe65d5-f24f-44d5-8348-a59a186c128b.json
+2026-05-11T07:50:06.788Z [DEBUG] File /home/node/.claude/todos/58fe65d5-f24f-44d5-8348-a59a186c128b-agent-58fe65d5-f24f-44d5-8348-a59a186c128b.json written atomically
+2026-05-11T07:50:06.791Z [DEBUG] getPluginSkills: Processing 0 enabled plugins
+2026-05-11T07:50:06.791Z [DEBUG] Total plugin skills loaded: 0
+2026-05-11T07:50:06.791Z [DEBUG] Total plugin commands loaded: 0
+2026-05-11T07:50:06.791Z [DEBUG] Registered 0 hooks from 0 plugins
+2026-05-11T07:50:06.932Z [DEBUG] [STARTUP] setup() completed in 968ms
+2026-05-11T07:50:06.932Z [DEBUG] [STARTUP] Loading commands and agents...
+2026-05-11T07:50:06.936Z [DEBUG] Total plugin agents loaded: 0
+2026-05-11T07:50:06.937Z [DEBUG] Skipping duplicate skill 'authenticating-foundry-apps' from projectSettings (same inode already loaded from userSettings)
+2026-05-11T07:50:06.937Z [DEBUG] Skipping duplicate skill 'configuring-vite-environments' from projectSettings (same inode already loaded from userSettings)
+2026-05-11T07:50:06.937Z [DEBUG] Skipping duplicate skill 'database-integration' from projectSettings (same inode already loaded from userSettings)
+2026-05-11T07:50:06.937Z [DEBUG] Skipping duplicate skill 'documenting-projects' from projectSettings (same inode already loaded from userSettings)
+2026-05-11T07:50:06.937Z [DEBUG] Skipping duplicate skill 'integrating-foundry-services' from projectSettings (same inode already loaded from userSettings)
+2026-05-11T07:50:06.937Z [DEBUG] Skipping duplicate skill 'managing-services' from projectSettings (same inode already loaded from userSettings)
+2026-05-11T07:50:06.937Z [DEBUG] Deduplicated 6 skills (same inode)
+2026-05-11T07:50:06.937Z [DEBUG] Loaded 6 unique skills (managed: 0, user: 6, project: 6, legacy commands: 0)
+2026-05-11T07:50:06.938Z [DEBUG] getSkills returning: 6 skill dir commands, 0 plugin skills
+2026-05-11T07:50:06.939Z [DEBUG] [STARTUP] Commands and agents loaded in 7ms
+2026-05-11T07:50:07.009Z [DEBUG] MCP server "binary-file-processor": Starting connection with timeout of 30000ms
+2026-05-11T07:50:07.090Z [DEBUG] MCP server "voltmxMcpServer": Starting connection with timeout of 30000ms
+2026-05-11T07:50:07.756Z [DEBUG] MCP server "voltmxMcpServer": Successfully connected to undefined server in 721ms
+2026-05-11T07:50:07.756Z [DEBUG] MCP server "voltmxMcpServer": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":true,"serverVersion":{"name":"voltmx-mcp-server","version":"1.0.0"}}
+2026-05-11T07:50:07.758Z [ERROR] MCP server "voltmxMcpServer" Server stderr: Configuration loaded successfully
+VoltMX MCP Server running on stdio
+2026-05-11T07:50:07.760Z [DEBUG] Git remote URL: null
+2026-05-11T07:50:07.760Z [DEBUG] No git remote URL found
+2026-05-11T07:50:07.760Z [DEBUG] Not in a GitHub repository, skipping path mapping update
+2026-05-11T07:50:08.167Z [DEBUG] Creating shell snapshot for zsh (/usr/bin/zsh)
+2026-05-11T07:50:08.168Z [DEBUG] Looking for shell config file: /home/node/.zshrc
+2026-05-11T07:50:08.168Z [DEBUG] Shell config file not found: /home/node/.zshrc, creating snapshot with Claude Code defaults only
+2026-05-11T07:50:08.168Z [DEBUG] Snapshots directory: /home/node/.claude/shell-snapshots
+2026-05-11T07:50:08.170Z [DEBUG] Creating snapshot at: /home/node/.claude/shell-snapshots/snapshot-zsh-1778485808168-8j3y1e.sh
+2026-05-11T07:50:08.170Z [DEBUG] Shell binary exists: true
+2026-05-11T07:50:08.170Z [DEBUG] Execution timeout: 10000ms
+2026-05-11T07:50:08.243Z [DEBUG] Ripgrep first use test: PASSED (mode=builtin, path=/usr/src/app/node_modules/@anthropic-ai/claude-agent-sdk/vendor/ripgrep/x64-linux/rg)
+2026-05-11T07:50:08.255Z [DEBUG] Watching for changes in skill directories: /home/node/.claude/skills, /home/node/txai-projects/project/.claude/skills...
+2026-05-11T07:50:08.268Z [DEBUG] Getting matching hook commands for SubagentStart with query: Explore
+2026-05-11T07:50:08.268Z [DEBUG] Found 0 hook matchers in settings
+2026-05-11T07:50:08.268Z [DEBUG] Matched 0 unique hooks for query "Explore" (0 before deduplication)
+2026-05-11T07:50:08.269Z [DEBUG] Getting matching hook commands for SubagentStart with query: Plan
+2026-05-11T07:50:08.269Z [DEBUG] Found 0 hook matchers in settings
+2026-05-11T07:50:08.269Z [DEBUG] Matched 0 unique hooks for query "Plan" (0 before deduplication)
+2026-05-11T07:50:08.269Z [DEBUG] Getting matching hook commands for SubagentStart with query: Bash
+2026-05-11T07:50:08.269Z [DEBUG] Found 0 hook matchers in settings
+2026-05-11T07:50:08.269Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-05-11T07:50:08.514Z [DEBUG] MCP server "binary-file-processor": Successfully connected to undefined server in 1567ms
+2026-05-11T07:50:08.514Z [DEBUG] MCP server "binary-file-processor": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"binary-file-processor","version":"1.0.0"}}
+2026-05-11T07:50:08.522Z [DEBUG] Shell snapshot created successfully (537 bytes)
+2026-05-11T07:50:08.606Z [DEBUG] Initialized versioned plugins system with 0 plugins
