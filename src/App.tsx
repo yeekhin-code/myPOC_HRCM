@@ -4,6 +4,7 @@ import { ApplicationProvider } from './context/ApplicationContext';
 import Dashboard from './components/Dashboard';
 import SubmissionForm from './components/SubmissionForm';
 import ReviewForm from './components/ReviewForm';
+import Analytics from './components/Analytics';
 
 const basePath = import.meta.env.VITE_BASE_PATH || '/';
 
@@ -17,6 +18,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/submit" element={<SubmissionForm />} />
             <Route path="/review" element={<ReviewForm />} />
+            <Route path="/analytics" element={<Analytics />} />
           </Routes>
 
           {/* Footer with Acknowledgment */}

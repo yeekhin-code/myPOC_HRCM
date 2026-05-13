@@ -2334,3 +2334,287 @@ VoltMX MCP Server running on stdio
 2026-05-11T07:54:23.716Z [DEBUG] LSP server manager shut down successfully
 2026-05-11T07:54:23.736Z [DEBUG] MCP server "binary-file-processor": UNKNOWN connection closed after 255s (cleanly)
 2026-05-11T07:54:23.736Z [DEBUG] MCP server "binary-file-processor": Cleared connection cache for reconnection
+2026-05-13T07:00:52.066Z [DEBUG] Initialized versioned plugins system with 0 plugins
+2026-05-13T07:00:52.275Z [DEBUG] Shell snapshot created successfully (537 bytes)
+2026-05-13T07:00:52.285Z [DEBUG] Stats cache saved successfully (lastComputedDate: 2026-05-12)
+2026-05-13T07:00:52.285Z [DEBUG] Stats cache lastComputedDate updated (no new data)
+2026-05-13T07:00:52.325Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.326Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.327Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.327Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.328Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.328Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.333Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.154.1778655652333
+2026-05-13T07:00:52.333Z [DEBUG] Preserving file permissions: 100600
+2026-05-13T07:00:52.333Z [DEBUG] Temp file written successfully, size: 273 bytes
+2026-05-13T07:00:52.333Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:00:52.333Z [DEBUG] Renaming /home/node/.claude.json.tmp.154.1778655652333 to /home/node/.claude.json
+2026-05-13T07:00:52.333Z [DEBUG] File /home/node/.claude.json written atomically
+2026-05-13T07:00:52.334Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.337Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.337Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.338Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-3-5-haiku-20241022-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-05-13T07:00:52.338Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:00:52.338Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:00:52.348Z [DEBUG] Skills and commands included in Skill tool: authenticating-foundry-apps, configuring-vite-environments, database-integration, documenting-projects, integrating-foundry-services, managing-services
+2026-05-13T07:00:52.356Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.360Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.154.1778655652360
+2026-05-13T07:00:52.360Z [DEBUG] Preserving file permissions: 100600
+2026-05-13T07:00:52.360Z [DEBUG] Temp file written successfully, size: 353 bytes
+2026-05-13T07:00:52.360Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:00:52.360Z [DEBUG] Renaming /home/node/.claude.json.tmp.154.1778655652360 to /home/node/.claude.json
+2026-05-13T07:00:52.360Z [DEBUG] File /home/node/.claude.json written atomically
+2026-05-13T07:00:52.366Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.367Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.401Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-3-5-haiku-20241022-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-05-13T07:00:52.401Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:52.537Z [DEBUG] Getting matching hook commands for SessionStart with query: resume
+2026-05-13T07:00:52.537Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:00:52.537Z [DEBUG] Matched 0 unique hooks for query "resume" (0 before deduplication)
+2026-05-13T07:00:52.547Z [DEBUG] Total plugin output styles loaded: 0
+2026-05-13T07:00:52.678Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:00:52.678Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:00:52.678Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:00:52.678Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:00:53.216Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:00:53.446Z [DEBUG] Getting matching hook commands for UserPromptSubmit with query: undefined
+2026-05-13T07:00:53.446Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:00:53.446Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-05-13T07:00:53.450Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:53.451Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:53.452Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:53.452Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:00:53.474Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:53.584Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.154.1778655653584
+2026-05-13T07:00:53.584Z [DEBUG] Preserving file permissions: 100600
+2026-05-13T07:00:53.584Z [DEBUG] Temp file written successfully, size: 981 bytes
+2026-05-13T07:00:53.584Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:00:53.584Z [DEBUG] Renaming /home/node/.claude.json.tmp.154.1778655653584 to /home/node/.claude.json
+2026-05-13T07:00:53.584Z [DEBUG] File /home/node/.claude.json written atomically
+2026-05-13T07:00:54.170Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:00:54.517Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:00:54.782Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:00:55.421Z [DEBUG] Getting matching hook commands for SubagentStop with query: undefined
+2026-05-13T07:00:55.421Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:00:55.421Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-05-13T07:00:56.582Z [DEBUG] executePreToolHooks called for tool: Glob
+2026-05-13T07:00:56.582Z [DEBUG] Getting matching hook commands for PreToolUse with query: Glob
+2026-05-13T07:00:56.582Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:00:56.582Z [DEBUG] Matched 0 unique hooks for query "Glob" (0 before deduplication)
+2026-05-13T07:00:56.688Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:56.688Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:56.689Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:56.689Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-3-5-haiku-20241022-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-05-13T07:00:56.693Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:57.328Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:00:57.695Z [DEBUG] Getting matching hook commands for SubagentStop with query: undefined
+2026-05-13T07:00:57.695Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:00:57.695Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-05-13T07:00:57.767Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:00:58.745Z [DEBUG] executePreToolHooks called for tool: Glob
+2026-05-13T07:00:58.745Z [DEBUG] Getting matching hook commands for PreToolUse with query: Glob
+2026-05-13T07:00:58.745Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:00:58.745Z [DEBUG] Matched 0 unique hooks for query "Glob" (0 before deduplication)
+2026-05-13T07:00:58.850Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:58.851Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:58.851Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:58.852Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-3-5-haiku-20241022-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-05-13T07:00:58.856Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:00:59.804Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:01:00.953Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-05-13T07:01:00.953Z [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
+2026-05-13T07:01:00.953Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:01:00.953Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-05-13T07:01:01.057Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:01.058Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:01.058Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:01.059Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-3-5-haiku-20241022-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-05-13T07:01:01.062Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:01.679Z [DEBUG] executePreToolHooks called for tool: TodoWrite
+2026-05-13T07:01:01.679Z [DEBUG] Getting matching hook commands for PreToolUse with query: TodoWrite
+2026-05-13T07:01:01.679Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:01:01.679Z [DEBUG] Matched 0 unique hooks for query "TodoWrite" (0 before deduplication)
+2026-05-13T07:01:01.682Z [DEBUG] Writing to temp file: /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json.tmp.154.1778655661682
+2026-05-13T07:01:01.682Z [DEBUG] Preserving file permissions: 100775
+2026-05-13T07:01:01.686Z [DEBUG] Temp file written successfully, size: 1092 bytes
+2026-05-13T07:01:01.687Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:01:01.687Z [DEBUG] Renaming /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json.tmp.154.1778655661682 to /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json
+2026-05-13T07:01:01.690Z [DEBUG] File /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json written atomically
+2026-05-13T07:01:01.692Z [DEBUG] Getting matching hook commands for PostToolUse with query: TodoWrite
+2026-05-13T07:01:01.692Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:01:01.692Z [DEBUG] Matched 0 unique hooks for query "TodoWrite" (0 before deduplication)
+2026-05-13T07:01:01.805Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:01:01.805Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:01:01.805Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:01:01.805Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:01:01.807Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:01.809Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:01.809Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:01.809Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:01:01.831Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:02.205Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:01:03.948Z [DEBUG] executePreToolHooks called for tool: Glob
+2026-05-13T07:01:03.948Z [DEBUG] Getting matching hook commands for PreToolUse with query: Glob
+2026-05-13T07:01:03.948Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:01:03.948Z [DEBUG] Matched 0 unique hooks for query "Glob" (0 before deduplication)
+2026-05-13T07:01:04.051Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:04.052Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:04.053Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:04.053Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-3-5-haiku-20241022-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-05-13T07:01:04.057Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:01:04.240Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:01:05.050Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:01:08.866Z [DEBUG] Getting matching hook commands for SubagentStop with query: undefined
+2026-05-13T07:01:08.866Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:01:08.866Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-05-13T07:02:03.262Z [WARN] Streaming stall detected: 58.2s gap between events (stall #1)
+2026-05-13T07:02:05.414Z [WARN] Streaming completed with 1 stall(s), total stall time: 58.2s
+2026-05-13T07:02:05.418Z [DEBUG] executePreToolHooks called for tool: Write
+2026-05-13T07:02:05.418Z [DEBUG] Getting matching hook commands for PreToolUse with query: Write
+2026-05-13T07:02:05.418Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:02:05.418Z [DEBUG] Matched 0 unique hooks for query "Write" (0 before deduplication)
+2026-05-13T07:02:05.625Z [DEBUG] Writing to temp file: /home/node/txai-projects/project/src/components/Analytics.tsx.tmp.154.1778655725625
+2026-05-13T07:02:05.629Z [DEBUG] Temp file written successfully, size: 21651 bytes
+2026-05-13T07:02:05.629Z [DEBUG] Renaming /home/node/txai-projects/project/src/components/Analytics.tsx.tmp.154.1778655725625 to /home/node/txai-projects/project/src/components/Analytics.tsx
+2026-05-13T07:02:05.631Z [DEBUG] File /home/node/txai-projects/project/src/components/Analytics.tsx written atomically
+2026-05-13T07:02:05.634Z [DEBUG] Getting matching hook commands for PostToolUse with query: Write
+2026-05-13T07:02:05.634Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:02:05.634Z [DEBUG] Matched 0 unique hooks for query "Write" (0 before deduplication)
+2026-05-13T07:02:05.749Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:02:05.749Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:02:05.749Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:02:05.749Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:02:05.752Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:05.753Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:05.754Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:05.754Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:02:05.771Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:08.633Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:02:09.578Z [DEBUG] executePreToolHooks called for tool: Read
+2026-05-13T07:02:09.578Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-05-13T07:02:09.578Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:02:09.578Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-05-13T07:02:09.581Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-05-13T07:02:09.581Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:02:09.581Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-05-13T07:02:09.687Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:02:09.687Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:02:09.687Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:02:09.687Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:02:09.689Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:09.690Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:09.690Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:09.691Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:02:09.709Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:12.288Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:02:16.427Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-05-13T07:02:16.428Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-05-13T07:02:16.428Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:02:16.428Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-05-13T07:02:16.433Z [DEBUG] Writing to temp file: /home/node/txai-projects/project/src/App.tsx.tmp.154.1778655736433
+2026-05-13T07:02:16.433Z [DEBUG] Preserving file permissions: 100775
+2026-05-13T07:02:16.438Z [DEBUG] Temp file written successfully, size: 1672 bytes
+2026-05-13T07:02:16.439Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:02:16.439Z [DEBUG] Renaming /home/node/txai-projects/project/src/App.tsx.tmp.154.1778655736433 to /home/node/txai-projects/project/src/App.tsx
+2026-05-13T07:02:16.442Z [DEBUG] File /home/node/txai-projects/project/src/App.tsx written atomically
+2026-05-13T07:02:16.445Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-05-13T07:02:16.445Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:02:16.446Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-05-13T07:02:16.555Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:02:16.555Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:02:16.555Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:02:16.555Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:02:16.562Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:16.564Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:16.564Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:02:16.567Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.154.1778655736567
+2026-05-13T07:02:16.567Z [DEBUG] Preserving file permissions: 100600
+2026-05-13T07:02:16.567Z [DEBUG] Temp file written successfully, size: 1016 bytes
+2026-05-13T07:02:16.567Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:02:16.567Z [DEBUG] Renaming /home/node/.claude.json.tmp.154.1778655736567 to /home/node/.claude.json
+2026-05-13T07:02:16.567Z [DEBUG] File /home/node/.claude.json written atomically
+2026-05-13T07:02:16.580Z [DEBUG] Getting matching hook commands for PreCompact with query: auto
+2026-05-13T07:02:16.580Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:02:16.580Z [DEBUG] Matched 0 unique hooks for query "auto" (0 before deduplication)
+2026-05-13T07:02:16.586Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:02:21.976Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:04:04.588Z [DEBUG] Getting matching hook commands for SessionStart with query: compact
+2026-05-13T07:04:04.588Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:04.588Z [DEBUG] Matched 0 unique hooks for query "compact" (0 before deduplication)
+2026-05-13T07:04:04.836Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:04.836Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:04:04.847Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:07.965Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:04:09.106Z [DEBUG] executePreToolHooks called for tool: Read
+2026-05-13T07:04:09.106Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-05-13T07:04:09.106Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:09.106Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-05-13T07:04:09.112Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-05-13T07:04:09.112Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:09.112Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-05-13T07:04:09.222Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:04:09.222Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:04:09.222Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:04:09.222Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:04:09.222Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:09.223Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:09.223Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:09.223Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:04:09.230Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:11.220Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:04:19.115Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-05-13T07:04:19.115Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-05-13T07:04:19.115Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:19.115Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-05-13T07:04:19.120Z [DEBUG] Writing to temp file: /home/node/txai-projects/project/src/components/Dashboard.tsx.tmp.154.1778655859120
+2026-05-13T07:04:19.120Z [DEBUG] Preserving file permissions: 100775
+2026-05-13T07:04:19.124Z [DEBUG] Temp file written successfully, size: 17334 bytes
+2026-05-13T07:04:19.125Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:04:19.125Z [DEBUG] Renaming /home/node/txai-projects/project/src/components/Dashboard.tsx.tmp.154.1778655859120 to /home/node/txai-projects/project/src/components/Dashboard.tsx
+2026-05-13T07:04:19.129Z [DEBUG] File /home/node/txai-projects/project/src/components/Dashboard.tsx written atomically
+2026-05-13T07:04:19.131Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-05-13T07:04:19.131Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:19.131Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-05-13T07:04:19.255Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:04:19.255Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:04:19.255Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:04:19.255Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:04:19.263Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:19.264Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:19.264Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:19.265Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:04:19.274Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:21.641Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:04:24.891Z [DEBUG] executePreToolHooks called for tool: TodoWrite
+2026-05-13T07:04:24.891Z [DEBUG] Getting matching hook commands for PreToolUse with query: TodoWrite
+2026-05-13T07:04:24.891Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:24.891Z [DEBUG] Matched 0 unique hooks for query "TodoWrite" (0 before deduplication)
+2026-05-13T07:04:24.892Z [DEBUG] Writing to temp file: /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json.tmp.154.1778655864891
+2026-05-13T07:04:24.893Z [DEBUG] Preserving file permissions: 100775
+2026-05-13T07:04:24.896Z [DEBUG] Temp file written successfully, size: 1104 bytes
+2026-05-13T07:04:24.898Z [DEBUG] Applied original permissions to temp file
+2026-05-13T07:04:24.898Z [DEBUG] Renaming /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json.tmp.154.1778655864891 to /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json
+2026-05-13T07:04:24.900Z [DEBUG] File /home/node/.claude/todos/bf7b5148-36cd-43b2-afb9-01cb4dac4d7d-agent-bf7b5148-36cd-43b2-afb9-01cb4dac4d7d.json written atomically
+2026-05-13T07:04:24.901Z [DEBUG] Getting matching hook commands for PostToolUse with query: TodoWrite
+2026-05-13T07:04:24.901Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:24.901Z [DEBUG] Matched 0 unique hooks for query "TodoWrite" (0 before deduplication)
+2026-05-13T07:04:25.012Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-05-13T07:04:25.012Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-05-13T07:04:25.012Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-05-13T07:04:25.012Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-05-13T07:04:25.012Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:25.013Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:25.013Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:25.013Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-05-13T07:04:25.020Z [DEBUG] CLAUDE_CODE_MAX_OUTPUT_TOKENS Invalid value "0" (using default: 32000)
+2026-05-13T07:04:26.851Z [DEBUG] Stream started - received first chunk
+2026-05-13T07:04:38.491Z [DEBUG] Getting matching hook commands for Stop with query: undefined
+2026-05-13T07:04:38.491Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:38.491Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-05-13T07:04:38.864Z [DEBUG] Getting matching hook commands for SessionEnd with query: other
+2026-05-13T07:04:38.864Z [DEBUG] Found 0 hook matchers in settings
+2026-05-13T07:04:38.864Z [DEBUG] Matched 0 unique hooks for query "other" (0 before deduplication)
+2026-05-13T07:04:38.875Z [DEBUG] Cleaned up session snapshot: /home/node/.claude/shell-snapshots/snapshot-zsh-1778655651493-7hwf6t.sh
+2026-05-13T07:04:38.876Z [DEBUG] LSP server manager shut down successfully
+2026-05-13T07:04:38.894Z [DEBUG] MCP server "binary-file-processor": UNKNOWN connection closed after 227s (cleanly)
+2026-05-13T07:04:38.894Z [DEBUG] MCP server "binary-file-processor": Cleared connection cache for reconnection
