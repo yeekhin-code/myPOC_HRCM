@@ -6,10 +6,10 @@ import {
   FileUpload,
   StageProgress,
   StageType,
-  CandidateInfo,
   Interview,
   STAGE_CONFIGS,
 } from '../types';
+import { logError } from '../utils/errorLogger';
 
 interface ApplicationContextType {
   applications: Application[];
@@ -65,6 +65,11 @@ export const ApplicationProvider: React.FC<{ children: ReactNode }> = ({ childre
         setApplications(applicationsWithDates);
       } catch (error) {
         console.error('Error loading applications from storage:', error);
+        logError(
+          'Failed to load applications from localStorage',
+          error instanceof Error ? error : new Error(String(error)),
+          'ApplicationContext'
+        );
       }
     }
   }, []);
@@ -72,7 +77,15 @@ export const ApplicationProvider: React.FC<{ children: ReactNode }> = ({ childre
   // Save to localStorage whenever applications change
   useEffect(() => {
     if (applications.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));
+      } catch (error) {
+        logError(
+          'Failed to save applications to localStorage',
+          error instanceof Error ? error : new Error(String(error)),
+          'ApplicationContext'
+        );
+      }
     }
   }, [applications]);
 

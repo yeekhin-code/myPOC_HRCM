@@ -2,30 +2,30 @@
   {
     "type": "system",
     "subtype": "init",
-    "timestamp": "2026-05-28T04:08:26.170Z"
+    "timestamp": "2026-05-28T07:40:30.721Z"
   },
   {
     "type": "assistant",
-    "timestamp": "2026-05-28T04:08:29.244Z",
+    "timestamp": "2026-05-28T07:40:33.711Z",
     "message": {
       "model": "claude-sonnet-4-5-20250929",
-      "id": "msg_bdrk_01Wv5mpePbmrpUBbkzomDnUP",
+      "id": "msg_bdrk_015EwAvLhvk5ruEPX2FPhMtU",
       "type": "message",
       "role": "assistant",
       "content": [
         {
           "type": "text",
-          "text": "Based on your HR Case Management System, I'll analyze the application structure and provide a comprehensive list of Foundry Object services with their properties and types."
+          "text": "I'll implement comprehensive error logging with a separate dashboard for viewing errors. This will include error capture, storage, and a dedicated UI for monitoring."
         }
       ],
       "stop_reason": null,
       "stop_sequence": null,
       "usage": {
         "input_tokens": 3,
-        "cache_creation_input_tokens": 35425,
+        "cache_creation_input_tokens": 39781,
         "cache_read_input_tokens": 0,
         "cache_creation": {
-          "ephemeral_5m_input_tokens": 35425,
+          "ephemeral_5m_input_tokens": 39781,
           "ephemeral_1h_input_tokens": 0
         },
         "output_tokens": 1
@@ -35,19 +35,55 @@
   },
   {
     "type": "assistant",
-    "timestamp": "2026-05-28T04:08:29.668Z",
+    "timestamp": "2026-05-28T07:40:37.334Z",
     "message": {
       "model": "claude-sonnet-4-5-20250929",
-      "id": "msg_bdrk_01Wv5mpePbmrpUBbkzomDnUP",
+      "id": "msg_bdrk_015EwAvLhvk5ruEPX2FPhMtU",
       "type": "message",
       "role": "assistant",
       "content": [
         {
           "type": "tool_use",
-          "id": "toolu_bdrk_01JqasXGLM8ag8kaq2mqd3LP",
-          "name": "Read",
+          "id": "toolu_bdrk_019nvdjRxNEQe224b5eZgojA",
+          "name": "TodoWrite",
           "input": {
-            "file_path": "/home/node/txai-projects/project/src/types/index.ts"
+            "todos": [
+              {
+                "content": "Create error types and interfaces",
+                "status": "in_progress",
+                "activeForm": "Creating error types and interfaces"
+              },
+              {
+                "content": "Implement ErrorLogger service",
+                "status": "pending",
+                "activeForm": "Implementing ErrorLogger service"
+              },
+              {
+                "content": "Create ErrorContext for global error management",
+                "status": "pending",
+                "activeForm": "Creating ErrorContext for global error management"
+              },
+              {
+                "content": "Build ErrorDashboard component",
+                "status": "pending",
+                "activeForm": "Building ErrorDashboard component"
+              },
+              {
+                "content": "Add ErrorBoundary component for React errors",
+                "status": "pending",
+                "activeForm": "Adding ErrorBoundary component for React errors"
+              },
+              {
+                "content": "Add error logging to existing components",
+                "status": "pending",
+                "activeForm": "Adding error logging to existing components"
+              },
+              {
+                "content": "Add route and navigation for Error Dashboard",
+                "status": "pending",
+                "activeForm": "Adding route and navigation for Error Dashboard"
+              }
+            ]
           }
         }
       ],
@@ -55,43 +91,2222 @@
       "stop_sequence": null,
       "usage": {
         "input_tokens": 3,
-        "cache_creation_input_tokens": 35425,
+        "cache_creation_input_tokens": 39781,
         "cache_read_input_tokens": 0,
         "cache_creation": {
-          "ephemeral_5m_input_tokens": 35425,
+          "ephemeral_5m_input_tokens": 39781,
           "ephemeral_1h_input_tokens": 0
         },
-        "output_tokens": 103
+        "output_tokens": 379
       },
       "context_management": null
     }
   },
   {
     "type": "user",
-    "timestamp": "2026-05-28T04:08:29.705Z"
+    "timestamp": "2026-05-28T07:40:37.374Z"
   },
   {
     "type": "assistant",
-    "timestamp": "2026-05-28T04:08:52.204Z",
+    "timestamp": "2026-05-28T07:40:40.576Z",
     "message": {
       "model": "claude-sonnet-4-5-20250929",
-      "id": "msg_bdrk_01FCu37CvK4HaWjdyHuiu5Ub",
+      "id": "msg_bdrk_012sUX5rBtyf2Wjm481e4Byu",
       "type": "message",
       "role": "assistant",
       "content": [
         {
-          "type": "text",
-          "text": "Based on my analysis of your HR Case Management System, here's a comprehensive list of **Foundry Object Services** with their properties and types:\n\n---\n\n## **1. Application Object**\n**Description:** Main object for job applications with candidate information and workflow tracking\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique application identifier |\n| firstName | String | Yes | Candidate's first name |\n| lastName | String | Yes | Candidate's last name |\n| email | String | Yes | Candidate's email address |\n| phone | String | Yes | Candidate's phone number |\n| location | String | Yes | Candidate's current location |\n| yearsOfExperience | Number | Yes | Years of professional experience |\n| currentCompany | String | No | Current employer |\n| currentRole | String | No | Current job title |\n| linkedIn | String | No | LinkedIn profile URL |\n| portfolio | String | No | Portfolio/website URL |\n| expectedSalary | String | No | Expected salary range |\n| noticePeriod | String | No | Notice period in days/weeks |\n| coverLetter | String (Long Text) | No | Cover letter content |\n| roleAppliedFor | String | Yes | Position applied for |\n| department | String | Yes | Department for the role |\n| submittedAt | DateTime | Yes | Application submission timestamp |\n| currentStage | String | Yes | Current workflow stage (enum) |\n| status | String | Yes | Application status (enum: pending, in_progress, completed, rejected, on_hold, offered) |\n| assignedReviewer | String | No | Employee ID of assigned reviewer |\n| priority | String | Yes | Priority level (enum: low, medium, high) |\n\n---\n\n## **2. Comment Object**\n**Description:** Comments and notes added during the application review process\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique comment identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| author | String | Yes | Name of comment author |\n| authorRole | String | Yes | Role of comment author |\n| content | String (Long Text) | Yes | Comment text content |\n| timestamp | DateTime | Yes | Comment creation timestamp |\n| stageId | String | Yes | Stage where comment was added |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **3. Task Object**\n**Description:** Tasks assigned to team members for each application stage\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique task identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| title | String | Yes | Task title/description |\n| assignedTo | String | Yes | Employee name assigned to task |\n| assignedToRole | String | Yes | Role of assigned employee |\n| dueDate | DateTime | No | Task due date |\n| completed | Boolean | Yes | Task completion status (default: false) |\n| createdAt | DateTime | Yes | Task creation timestamp |\n| stageId | String | Yes | Stage associated with task |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **4. FileUpload Object**\n**Description:** Documents and files attached to applications\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique file identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| name | String | Yes | Original filename |\n| size | Number | Yes | File size in bytes |\n| type | String | Yes | MIME type (e.g., application/pdf) |\n| uploadedBy | String | Yes | Employee who uploaded the file |\n| uploadedAt | DateTime | Yes | Upload timestamp |\n| url | String | Yes | File storage URL or base64 data |\n| stageId | String | Yes | Stage where file was uploaded |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **5. Interview Object**\n**Description:** Scheduled interviews with date, time, and interviewer details\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique interview identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| stageId | String | Yes | Interview stage (phone_screening, manager_interview_1/2) |\n| scheduledDate | DateTime | Yes | Interview date and time |\n| duration | Number | Yes | Duration in minutes |\n| interviewers | String (JSON Array) | Yes | Array of interviewer names |\n| location | String | No | Physical location or \"Virtual\" |\n| meetingLink | String | No | Video conference link |\n| notes | String (Long Text) | No | Interview preparation notes |\n| createdAt | DateTime | Yes | Record creation timestamp |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **6. StageProgress Object**\n**Description:** Tracks progress through each workflow stage for an application\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique progress record identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| stageId | String | Yes | Stage identifier (enum) |\n| status | String | Yes | Stage status (enum: not_started, in_progress, completed, skipped) |\n| completedAt | DateTime | No | Stage completion timestamp |\n| completedBy | String | No | Employee who completed the stage |\n| notes | String (Long Text) | No | Stage completion notes |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **7. Employee Object**\n**Description:** HR team members and hiring managers\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique employee identifier |\n| name | String | Yes | Full name |\n| role | String | Yes | Role (enum: HR, Manager, Finance, Technical, Executive) |\n| email | String | Yes | Email address |\n| department | String | No | Department name |\n\n---\n\n## **Enumerations (for reference)**\n\n### **StageType Enum Values:**\n- initialization\n- resume_review\n- phone_screening\n- manager_interview_1\n- manager_interview_2\n- technical_test\n- check_references\n- background_check\n- make_offer\n- reject\n- on_hold\n\n### **ApplicationStatus Enum Values:**\n- pending\n- in_progress\n- completed\n- rejected\n- on_hold\n- offered\n\n### **Priority Enum Values:**\n- low\n- medium\n- high\n\n### **EmployeeRole Enum Values:**\n- HR\n- Manager\n- Finance\n- Technical\n- Executive\n\n### **StageProgressStatus Enum Values:**\n- not_started\n- in_progress\n- completed\n- skipped\n\n---\n\n## **Object Relationships Summary:**\n\n```\nApplication (1) ──< (Many) Comment\nApplication (1) ──< (Many) Task\nApplication (1) ──< (Many) FileUpload\nApplication (1) ──< (Many) Interview\nApplication (1) ──< (Many) StageProgress\n```\n\n---\n\n## **Recommended Indexes:**\n\n1. **Application:** email, status, currentStage, department, submittedAt\n2. **Comment:** applicationId, timestamp\n3. **Task:** applicationId, assignedTo, completed, dueDate\n4. **FileUpload:** applicationId, uploadedAt\n5. **Interview:** applicationId, scheduledDate\n6. **StageProgress:** applicationId, stageId, status\n\n---\n\nThis structure provides a normalized database schema that supports all features of your HR Case Management System including candidate tracking, workflow management, task assignment, file uploads, interview scheduling, and comprehensive analytics."
+          "type": "tool_use",
+          "id": "toolu_bdrk_0136oPUXTHP6xQDQR82qedxx",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/types/index.ts",
+            "offset": 160
+          }
         }
       ],
       "stop_reason": null,
       "stop_sequence": null,
       "usage": {
         "input_tokens": 6,
-        "cache_creation_input_tokens": 2355,
-        "cache_read_input_tokens": 35425,
+        "cache_creation_input_tokens": 339,
+        "cache_read_input_tokens": 39781,
         "cache_creation": {
-          "ephemeral_5m_input_tokens": 2355,
+          "ephemeral_5m_input_tokens": 339,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 88
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:40:40.611Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:40:43.315Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01TYhfnHr384qp21ZjPPVUnE",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I'll add error logging types and interfaces to the types file:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 214,
+        "cache_read_input_tokens": 40120,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 214,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:40:46.296Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01TYhfnHr384qp21ZjPPVUnE",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01NnqqPwJSQ6Jp52jhgjTwXH",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/types/index.ts",
+            "old_string": "  'Customer Success',\n  'Human Resources',\n  'Finance',\n];",
+            "new_string": "  'Customer Success',\n  'Human Resources',\n  'Finance',\n];\n\n// Error Logging Types\nexport type ErrorSeverity = 'low' | 'medium' | 'high' | 'critical';\nexport type ErrorCategory = 'ui' | 'api' | 'validation' | 'network' | 'system' | 'user_action';\n\nexport interface ErrorLog {\n  id: string;\n  timestamp: Date;\n  severity: ErrorSeverity;\n  category: ErrorCategory;\n  message: string;\n  stack?: string;\n  componentName?: string;\n  userId?: string;\n  userAction?: string;\n  applicationId?: string;\n  url?: string;\n  browser?: string;\n  resolved: boolean;\n  resolvedAt?: Date;\n  resolvedBy?: string;\n  notes?: string;\n  metadata?: Record<string, any>;\n}"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 214,
+        "cache_read_input_tokens": 40120,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 214,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 352
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:40:46.360Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:40:50.062Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_011gLBaxFQnnZm1eqczmRwdk",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01T5sZoKHHHqzonpnXPsvX2R",
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Create error types and interfaces",
+                "status": "completed",
+                "activeForm": "Creating error types and interfaces"
+              },
+              {
+                "content": "Implement ErrorLogger service",
+                "status": "in_progress",
+                "activeForm": "Implementing ErrorLogger service"
+              },
+              {
+                "content": "Create ErrorContext for global error management",
+                "status": "pending",
+                "activeForm": "Creating ErrorContext for global error management"
+              },
+              {
+                "content": "Build ErrorDashboard component",
+                "status": "pending",
+                "activeForm": "Building ErrorDashboard component"
+              },
+              {
+                "content": "Add ErrorBoundary component for React errors",
+                "status": "pending",
+                "activeForm": "Adding ErrorBoundary component for React errors"
+              },
+              {
+                "content": "Add error logging to existing components",
+                "status": "pending",
+                "activeForm": "Adding error logging to existing components"
+              },
+              {
+                "content": "Add route and navigation for Error Dashboard",
+                "status": "pending",
+                "activeForm": "Adding route and navigation for Error Dashboard"
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 765,
+        "cache_read_input_tokens": 40334,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 765,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 270
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:40:50.102Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:40:52.675Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01TjPcx3pv2pX1FeJfCNBK6u",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I'll create the ErrorLogger utility service:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 41099,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:41:10.323Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01TjPcx3pv2pX1FeJfCNBK6u",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_017cyvR9BKNrLqF5ReFNhihG",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/utils/errorLogger.ts",
+            "content": "import { ErrorLog, ErrorSeverity, ErrorCategory } from '../types';\n\nconst STORAGE_KEY = 'hr_system_error_logs';\n\n// Generate unique ID\nconst generateId = (): string => {\n  return `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;\n};\n\n// Get browser information\nconst getBrowserInfo = (): string => {\n  const ua = navigator.userAgent;\n  let browserName = 'Unknown';\n\n  if (ua.indexOf('Firefox') > -1) {\n    browserName = 'Firefox';\n  } else if (ua.indexOf('Chrome') > -1) {\n    browserName = 'Chrome';\n  } else if (ua.indexOf('Safari') > -1) {\n    browserName = 'Safari';\n  } else if (ua.indexOf('Edge') > -1) {\n    browserName = 'Edge';\n  }\n\n  return browserName;\n};\n\nexport class ErrorLogger {\n  // Log an error\n  static logError(\n    message: string,\n    options: {\n      severity?: ErrorSeverity;\n      category?: ErrorCategory;\n      error?: Error;\n      componentName?: string;\n      userId?: string;\n      userAction?: string;\n      applicationId?: string;\n      metadata?: Record<string, any>;\n    } = {}\n  ): string {\n    const errorLog: ErrorLog = {\n      id: generateId(),\n      timestamp: new Date(),\n      severity: options.severity || 'medium',\n      category: options.category || 'system',\n      message,\n      stack: options.error?.stack,\n      componentName: options.componentName,\n      userId: options.userId,\n      userAction: options.userAction,\n      applicationId: options.applicationId,\n      url: window.location.href,\n      browser: getBrowserInfo(),\n      resolved: false,\n      metadata: options.metadata,\n    };\n\n    // Store in localStorage\n    const logs = this.getAllLogs();\n    logs.unshift(errorLog); // Add to beginning\n\n    // Keep only last 500 errors to prevent storage overflow\n    const trimmedLogs = logs.slice(0, 500);\n\n    try {\n      localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmedLogs));\n    } catch (storageError) {\n      console.error('Failed to store error log:', storageError);\n    }\n\n    // Also log to console in development\n    if (import.meta.env.DEV) {\n      console.error(`[${errorLog.severity.toUpperCase()}] ${errorLog.category}:`, message, options.error);\n    }\n\n    return errorLog.id;\n  }\n\n  // Get all error logs\n  static getAllLogs(): ErrorLog[] {\n    try {\n      const stored = localStorage.getItem(STORAGE_KEY);\n      if (!stored) return [];\n\n      const logs = JSON.parse(stored);\n      // Parse dates\n      return logs.map((log: any) => ({\n        ...log,\n        timestamp: new Date(log.timestamp),\n        resolvedAt: log.resolvedAt ? new Date(log.resolvedAt) : undefined,\n      }));\n    } catch (error) {\n      console.error('Failed to retrieve error logs:', error);\n      return [];\n    }\n  }\n\n  // Get error by ID\n  static getErrorById(id: string): ErrorLog | undefined {\n    const logs = this.getAllLogs();\n    return logs.find(log => log.id === id);\n  }\n\n  // Mark error as resolved\n  static resolveError(id: string, resolvedBy: string, notes?: string): void {\n    const logs = this.getAllLogs();\n    const updatedLogs = logs.map(log => {\n      if (log.id === id) {\n        return {\n          ...log,\n          resolved: true,\n          resolvedAt: new Date(),\n          resolvedBy,\n          notes,\n        };\n      }\n      return log;\n    });\n\n    try {\n      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedLogs));\n    } catch (error) {\n      console.error('Failed to resolve error:', error);\n    }\n  }\n\n  // Delete an error log\n  static deleteError(id: string): void {\n    const logs = this.getAllLogs();\n    const filteredLogs = logs.filter(log => log.id !== id);\n\n    try {\n      localStorage.setItem(STORAGE_KEY, JSON.stringify(filteredLogs));\n    } catch (error) {\n      console.error('Failed to delete error:', error);\n    }\n  }\n\n  // Clear all error logs\n  static clearAllLogs(): void {\n    try {\n      localStorage.removeItem(STORAGE_KEY);\n    } catch (error) {\n      console.error('Failed to clear error logs:', error);\n    }\n  }\n\n  // Get statistics\n  static getStatistics(): {\n    total: number;\n    unresolved: number;\n    bySeverity: Record<ErrorSeverity, number>;\n    byCategory: Record<ErrorCategory, number>;\n    last24Hours: number;\n  } {\n    const logs = this.getAllLogs();\n    const now = new Date();\n    const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);\n\n    const stats = {\n      total: logs.length,\n      unresolved: logs.filter(log => !log.resolved).length,\n      bySeverity: {\n        low: 0,\n        medium: 0,\n        high: 0,\n        critical: 0,\n      } as Record<ErrorSeverity, number>,\n      byCategory: {\n        ui: 0,\n        api: 0,\n        validation: 0,\n        network: 0,\n        system: 0,\n        user_action: 0,\n      } as Record<ErrorCategory, number>,\n      last24Hours: 0,\n    };\n\n    logs.forEach(log => {\n      stats.bySeverity[log.severity]++;\n      stats.byCategory[log.category]++;\n\n      if (log.timestamp >= oneDayAgo) {\n        stats.last24Hours++;\n      }\n    });\n\n    return stats;\n  }\n}\n\n// Convenience methods for quick logging\nexport const logError = (message: string, error?: Error, componentName?: string) => {\n  ErrorLogger.logError(message, {\n    severity: 'high',\n    category: 'system',\n    error,\n    componentName,\n  });\n};\n\nexport const logValidationError = (message: string, componentName?: string, metadata?: Record<string, any>) => {\n  ErrorLogger.logError(message, {\n    severity: 'low',\n    category: 'validation',\n    componentName,\n    metadata,\n  });\n};\n\nexport const logApiError = (message: string, error?: Error, componentName?: string) => {\n  ErrorLogger.logError(message, {\n    severity: 'high',\n    category: 'api',\n    error,\n    componentName,\n  });\n};\n\nexport const logNetworkError = (message: string, error?: Error) => {\n  ErrorLogger.logError(message, {\n    severity: 'medium',\n    category: 'network',\n    error,\n  });\n};\n\nexport const logUserActionError = (message: string, userAction: string, componentName?: string) => {\n  ErrorLogger.logError(message, {\n    severity: 'low',\n    category: 'user_action',\n    userAction,\n    componentName,\n  });\n};\n"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 41099,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1973
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:41:10.437Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:41:14.971Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01DfJ3wLbd5GgmmaWjZR7eUg",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_019RJf8wRQkjSkXXCwfXDia2",
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Create error types and interfaces",
+                "status": "completed",
+                "activeForm": "Creating error types and interfaces"
+              },
+              {
+                "content": "Implement ErrorLogger service",
+                "status": "completed",
+                "activeForm": "Implementing ErrorLogger service"
+              },
+              {
+                "content": "Create ErrorContext for global error management",
+                "status": "in_progress",
+                "activeForm": "Creating ErrorContext for global error management"
+              },
+              {
+                "content": "Build ErrorDashboard component",
+                "status": "pending",
+                "activeForm": "Building ErrorDashboard component"
+              },
+              {
+                "content": "Add ErrorBoundary component for React errors",
+                "status": "pending",
+                "activeForm": "Adding ErrorBoundary component for React errors"
+              },
+              {
+                "content": "Add error logging to existing components",
+                "status": "pending",
+                "activeForm": "Adding error logging to existing components"
+              },
+              {
+                "content": "Add route and navigation for Error Dashboard",
+                "status": "pending",
+                "activeForm": "Adding route and navigation for Error Dashboard"
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 1994,
+        "cache_read_input_tokens": 41411,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1994,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 270
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:41:15.011Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:41:17.023Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Cupjabm6R63cFqMwo8iXyP",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I'll create the ErrorContext for global error management:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 43405,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:41:27.023Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Cupjabm6R63cFqMwo8iXyP",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01WEHmnVTGk43MFkBkXfXpcW",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/context/ErrorContext.tsx",
+            "content": "import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';\nimport { ErrorLog, ErrorSeverity, ErrorCategory } from '../types';\nimport { ErrorLogger } from '../utils/errorLogger';\n\ninterface ErrorContextType {\n  errorLogs: ErrorLog[];\n  logError: (\n    message: string,\n    options?: {\n      severity?: ErrorSeverity;\n      category?: ErrorCategory;\n      error?: Error;\n      componentName?: string;\n      userId?: string;\n      userAction?: string;\n      applicationId?: string;\n      metadata?: Record<string, any>;\n    }\n  ) => string;\n  resolveError: (id: string, resolvedBy: string, notes?: string) => void;\n  deleteError: (id: string) => void;\n  clearAllErrors: () => void;\n  refreshErrors: () => void;\n  getStatistics: () => ReturnType<typeof ErrorLogger.getStatistics>;\n}\n\nconst ErrorContext = createContext<ErrorContextType | undefined>(undefined);\n\nexport const ErrorProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {\n  const [errorLogs, setErrorLogs] = useState<ErrorLog[]>([]);\n\n  // Load errors from localStorage on mount\n  const refreshErrors = useCallback(() => {\n    const logs = ErrorLogger.getAllLogs();\n    setErrorLogs(logs);\n  }, []);\n\n  useEffect(() => {\n    refreshErrors();\n  }, [refreshErrors]);\n\n  // Log a new error\n  const logError = useCallback(\n    (\n      message: string,\n      options?: {\n        severity?: ErrorSeverity;\n        category?: ErrorCategory;\n        error?: Error;\n        componentName?: string;\n        userId?: string;\n        userAction?: string;\n        applicationId?: string;\n        metadata?: Record<string, any>;\n      }\n    ): string => {\n      const errorId = ErrorLogger.logError(message, options);\n      refreshErrors();\n      return errorId;\n    },\n    [refreshErrors]\n  );\n\n  // Resolve an error\n  const resolveError = useCallback(\n    (id: string, resolvedBy: string, notes?: string) => {\n      ErrorLogger.resolveError(id, resolvedBy, notes);\n      refreshErrors();\n    },\n    [refreshErrors]\n  );\n\n  // Delete an error\n  const deleteError = useCallback(\n    (id: string) => {\n      ErrorLogger.deleteError(id);\n      refreshErrors();\n    },\n    [refreshErrors]\n  );\n\n  // Clear all errors\n  const clearAllErrors = useCallback(() => {\n    ErrorLogger.clearAllLogs();\n    refreshErrors();\n  }, [refreshErrors]);\n\n  // Get statistics\n  const getStatistics = useCallback(() => {\n    return ErrorLogger.getStatistics();\n  }, []);\n\n  // Set up global error handlers\n  useEffect(() => {\n    // Handle unhandled promise rejections\n    const handleUnhandledRejection = (event: PromiseRejectionEvent) => {\n      logError('Unhandled Promise Rejection', {\n        severity: 'high',\n        category: 'system',\n        error: event.reason instanceof Error ? event.reason : new Error(String(event.reason)),\n        metadata: {\n          type: 'unhandledRejection',\n        },\n      });\n    };\n\n    // Handle global errors\n    const handleGlobalError = (event: ErrorEvent) => {\n      logError(event.message, {\n        severity: 'high',\n        category: 'system',\n        error: event.error,\n        metadata: {\n          filename: event.filename,\n          lineno: event.lineno,\n          colno: event.colno,\n        },\n      });\n    };\n\n    window.addEventListener('unhandledrejection', handleUnhandledRejection);\n    window.addEventListener('error', handleGlobalError);\n\n    return () => {\n      window.removeEventListener('unhandledrejection', handleUnhandledRejection);\n      window.removeEventListener('error', handleGlobalError);\n    };\n  }, [logError]);\n\n  return (\n    <ErrorContext.Provider\n      value={{\n        errorLogs,\n        logError,\n        resolveError,\n        deleteError,\n        clearAllErrors,\n        refreshErrors,\n        getStatistics,\n      }}\n    >\n      {children}\n    </ErrorContext.Provider>\n  );\n};\n\nexport const useErrorContext = () => {\n  const context = useContext(ErrorContext);\n  if (context === undefined) {\n    throw new Error('useErrorContext must be used within an ErrorProvider');\n  }\n  return context;\n};\n"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 43405,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1241
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:41:27.066Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:41:30.581Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_017PNTwh6J8puv76y1Lx9AFp",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01FRnQk8C76Fet82gBqDkM1C",
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Create error types and interfaces",
+                "status": "completed",
+                "activeForm": "Creating error types and interfaces"
+              },
+              {
+                "content": "Implement ErrorLogger service",
+                "status": "completed",
+                "activeForm": "Implementing ErrorLogger service"
+              },
+              {
+                "content": "Create ErrorContext for global error management",
+                "status": "completed",
+                "activeForm": "Creating ErrorContext for global error management"
+              },
+              {
+                "content": "Build ErrorDashboard component",
+                "status": "in_progress",
+                "activeForm": "Building ErrorDashboard component"
+              },
+              {
+                "content": "Add ErrorBoundary component for React errors",
+                "status": "pending",
+                "activeForm": "Adding ErrorBoundary component for React errors"
+              },
+              {
+                "content": "Add error logging to existing components",
+                "status": "pending",
+                "activeForm": "Adding error logging to existing components"
+              },
+              {
+                "content": "Add route and navigation for Error Dashboard",
+                "status": "pending",
+                "activeForm": "Adding route and navigation for Error Dashboard"
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 1278,
+        "cache_read_input_tokens": 43717,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1278,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 270
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:41:30.622Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:41:33.110Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01ATrbGE6TfBEha1Dh3NeUfi",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I'll create the ErrorDashboard component:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 44995,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:42:31.093Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01ATrbGE6TfBEha1Dh3NeUfi",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01AAaupSzTCKXRW5ZeZC4XB3",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/components/ErrorDashboard.tsx",
+            "content": "import React, { useState, useMemo } from 'react';\nimport { useErrorContext } from '../context/ErrorContext';\nimport { ErrorLog, ErrorSeverity, ErrorCategory } from '../types';\nimport { useNavigate } from 'react-router-dom';\n\nconst ErrorDashboard: React.FC = () => {\n  const { errorLogs, resolveError, deleteError, clearAllErrors, getStatistics } = useErrorContext();\n  const navigate = useNavigate();\n\n  const [selectedError, setSelectedError] = useState<ErrorLog | null>(null);\n  const [filterSeverity, setFilterSeverity] = useState<string>('all');\n  const [filterCategory, setFilterCategory] = useState<string>('all');\n  const [filterResolved, setFilterResolved] = useState<string>('all');\n  const [resolveModalOpen, setResolveModalOpen] = useState(false);\n  const [resolverName, setResolverName] = useState('');\n  const [resolveNotes, setResolveNotes] = useState('');\n\n  // Get statistics\n  const stats = useMemo(() => getStatistics(), [getStatistics, errorLogs]);\n\n  // Filter errors\n  const filteredErrors = useMemo(() => {\n    return errorLogs.filter(error => {\n      const matchesSeverity = filterSeverity === 'all' || error.severity === filterSeverity;\n      const matchesCategory = filterCategory === 'all' || error.category === filterCategory;\n      const matchesResolved =\n        filterResolved === 'all' ||\n        (filterResolved === 'resolved' && error.resolved) ||\n        (filterResolved === 'unresolved' && !error.resolved);\n\n      return matchesSeverity && matchesCategory && matchesResolved;\n    });\n  }, [errorLogs, filterSeverity, filterCategory, filterResolved]);\n\n  const getSeverityColor = (severity: ErrorSeverity) => {\n    switch (severity) {\n      case 'critical':\n        return 'bg-red-100 text-red-800 border-red-300';\n      case 'high':\n        return 'bg-orange-100 text-orange-800 border-orange-300';\n      case 'medium':\n        return 'bg-yellow-100 text-yellow-800 border-yellow-300';\n      case 'low':\n        return 'bg-blue-100 text-blue-800 border-blue-300';\n      default:\n        return 'bg-gray-100 text-gray-800 border-gray-300';\n    }\n  };\n\n  const getCategoryIcon = (category: ErrorCategory) => {\n    switch (category) {\n      case 'ui':\n        return (\n          <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\" />\n          </svg>\n        );\n      case 'api':\n        return (\n          <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z\" />\n          </svg>\n        );\n      case 'network':\n        return (\n          <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9\" />\n          </svg>\n        );\n      case 'validation':\n        return (\n          <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z\" />\n          </svg>\n        );\n      case 'user_action':\n        return (\n          <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z\" />\n          </svg>\n        );\n      default:\n        return (\n          <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\" />\n          </svg>\n        );\n    }\n  };\n\n  const handleResolveClick = (error: ErrorLog) => {\n    setSelectedError(error);\n    setResolveModalOpen(true);\n  };\n\n  const handleResolveSubmit = () => {\n    if (selectedError && resolverName.trim()) {\n      resolveError(selectedError.id, resolverName, resolveNotes);\n      setResolveModalOpen(false);\n      setSelectedError(null);\n      setResolverName('');\n      setResolveNotes('');\n    }\n  };\n\n  const handleClearAll = () => {\n    if (confirm('Are you sure you want to clear all error logs? This action cannot be undone.')) {\n      clearAllErrors();\n    }\n  };\n\n  const exportToCSV = () => {\n    const headers = ['Timestamp', 'Severity', 'Category', 'Message', 'Component', 'URL', 'Browser', 'Resolved', 'Resolved By'];\n    const rows = filteredErrors.map(error => [\n      error.timestamp.toISOString(),\n      error.severity,\n      error.category,\n      error.message.replace(/,/g, ';'),\n      error.componentName || '',\n      error.url || '',\n      error.browser || '',\n      error.resolved ? 'Yes' : 'No',\n      error.resolvedBy || '',\n    ]);\n\n    const csvContent = [headers, ...rows].map(row => row.join(',')).join('\\n');\n    const blob = new Blob([csvContent], { type: 'text/csv' });\n    const url = window.URL.createObjectURL(blob);\n    const a = document.createElement('a');\n    a.href = url;\n    a.download = `error-logs-${new Date().toISOString().split('T')[0]}.csv`;\n    a.click();\n  };\n\n  return (\n    <div className=\"min-h-screen bg-gradient-to-br from-red-50 to-orange-50\">\n      <div className=\"max-w-7xl mx-auto px-4 py-8\">\n        {/* Header */}\n        <div className=\"bg-white rounded-lg shadow-lg p-6 mb-6\">\n          <div className=\"flex flex-col md:flex-row justify-between items-start md:items-center gap-4\">\n            <div>\n              <h1 className=\"text-3xl font-bold text-gray-800\">Error Dashboard</h1>\n              <p className=\"text-gray-600 mt-1\">Monitor and manage system errors</p>\n            </div>\n            <div className=\"flex gap-3\">\n              <button\n                onClick={() => navigate('/dashboard')}\n                className=\"px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors shadow-lg\"\n              >\n                ← Back to Dashboard\n              </button>\n              <button\n                onClick={exportToCSV}\n                className=\"px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-lg\"\n              >\n                Export CSV\n              </button>\n              <button\n                onClick={handleClearAll}\n                className=\"px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors shadow-lg\"\n              >\n                Clear All\n              </button>\n            </div>\n          </div>\n        </div>\n\n        {/* Statistics */}\n        <div className=\"grid grid-cols-1 md:grid-cols-5 gap-4 mb-6\">\n          <div className=\"bg-white rounded-lg shadow p-6\">\n            <div className=\"flex items-center justify-between\">\n              <div>\n                <p className=\"text-gray-600 text-sm\">Total Errors</p>\n                <p className=\"text-3xl font-bold text-gray-800\">{stats.total}</p>\n              </div>\n              <div className=\"w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center\">\n                <svg className=\"w-6 h-6 text-gray-600\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\" />\n                </svg>\n              </div>\n            </div>\n          </div>\n\n          <div className=\"bg-white rounded-lg shadow p-6\">\n            <div className=\"flex items-center justify-between\">\n              <div>\n                <p className=\"text-gray-600 text-sm\">Unresolved</p>\n                <p className=\"text-3xl font-bold text-red-600\">{stats.unresolved}</p>\n              </div>\n              <div className=\"w-12 h-12 bg-red-100 rounded-full flex items-center justify-center\">\n                <svg className=\"w-6 h-6 text-red-600\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z\" />\n                </svg>\n              </div>\n            </div>\n          </div>\n\n          <div className=\"bg-white rounded-lg shadow p-6\">\n            <div className=\"flex items-center justify-between\">\n              <div>\n                <p className=\"text-gray-600 text-sm\">Critical</p>\n                <p className=\"text-3xl font-bold text-red-600\">{stats.bySeverity.critical}</p>\n              </div>\n              <div className=\"w-12 h-12 bg-red-100 rounded-full flex items-center justify-center\">\n                <svg className=\"w-6 h-6 text-red-600\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016zM12 9v2m0 4h.01\" />\n                </svg>\n              </div>\n            </div>\n          </div>\n\n          <div className=\"bg-white rounded-lg shadow p-6\">\n            <div className=\"flex items-center justify-between\">\n              <div>\n                <p className=\"text-gray-600 text-sm\">High</p>\n                <p className=\"text-3xl font-bold text-orange-600\">{stats.bySeverity.high}</p>\n              </div>\n              <div className=\"w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center\">\n                <svg className=\"w-6 h-6 text-orange-600\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\" />\n                </svg>\n              </div>\n            </div>\n          </div>\n\n          <div className=\"bg-white rounded-lg shadow p-6\">\n            <div className=\"flex items-center justify-between\">\n              <div>\n                <p className=\"text-gray-600 text-sm\">Last 24h</p>\n                <p className=\"text-3xl font-bold text-blue-600\">{stats.last24Hours}</p>\n              </div>\n              <div className=\"w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center\">\n                <svg className=\"w-6 h-6 text-blue-600\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z\" />\n                </svg>\n              </div>\n            </div>\n          </div>\n        </div>\n\n        {/* Filters */}\n        <div className=\"bg-white rounded-lg shadow p-6 mb-6\">\n          <div className=\"grid grid-cols-1 md:grid-cols-3 gap-4\">\n            <div>\n              <label className=\"block text-sm font-medium text-gray-700 mb-2\">Severity</label>\n              <select\n                value={filterSeverity}\n                onChange={(e) => setFilterSeverity(e.target.value)}\n                className=\"w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent\"\n              >\n                <option value=\"all\">All Severities</option>\n                <option value=\"critical\">Critical</option>\n                <option value=\"high\">High</option>\n                <option value=\"medium\">Medium</option>\n                <option value=\"low\">Low</option>\n              </select>\n            </div>\n\n            <div>\n              <label className=\"block text-sm font-medium text-gray-700 mb-2\">Category</label>\n              <select\n                value={filterCategory}\n                onChange={(e) => setFilterCategory(e.target.value)}\n                className=\"w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent\"\n              >\n                <option value=\"all\">All Categories</option>\n                <option value=\"ui\">UI</option>\n                <option value=\"api\">API</option>\n                <option value=\"validation\">Validation</option>\n                <option value=\"network\">Network</option>\n                <option value=\"system\">System</option>\n                <option value=\"user_action\">User Action</option>\n              </select>\n            </div>\n\n            <div>\n              <label className=\"block text-sm font-medium text-gray-700 mb-2\">Status</label>\n              <select\n                value={filterResolved}\n                onChange={(e) => setFilterResolved(e.target.value)}\n                className=\"w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent\"\n              >\n                <option value=\"all\">All Status</option>\n                <option value=\"unresolved\">Unresolved</option>\n                <option value=\"resolved\">Resolved</option>\n              </select>\n            </div>\n          </div>\n        </div>\n\n        {/* Error List */}\n        <div className=\"bg-white rounded-lg shadow overflow-hidden\">\n          {filteredErrors.length === 0 ? (\n            <div className=\"p-12 text-center\">\n              <svg className=\"w-16 h-16 text-gray-400 mx-auto mb-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z\" />\n              </svg>\n              <h3 className=\"text-lg font-semibold text-gray-700 mb-2\">No errors found</h3>\n              <p className=\"text-gray-500\">All systems running smoothly!</p>\n            </div>\n          ) : (\n            <div className=\"divide-y divide-gray-200\">\n              {filteredErrors.map((error) => (\n                <div\n                  key={error.id}\n                  className={`p-6 hover:bg-gray-50 transition-colors ${error.resolved ? 'opacity-60' : ''}`}\n                >\n                  <div className=\"flex items-start justify-between\">\n                    <div className=\"flex-1\">\n                      {/* Header */}\n                      <div className=\"flex items-center gap-3 mb-3\">\n                        <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getSeverityColor(error.severity)}`}>\n                          {error.severity.toUpperCase()}\n                        </span>\n                        <div className=\"flex items-center gap-2 text-gray-600\">\n                          {getCategoryIcon(error.category)}\n                          <span className=\"text-sm font-medium\">{error.category.replace('_', ' ').toUpperCase()}</span>\n                        </div>\n                        {error.resolved && (\n                          <span className=\"px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-300\">\n                            RESOLVED\n                          </span>\n                        )}\n                      </div>\n\n                      {/* Message */}\n                      <h3 className=\"text-lg font-semibold text-gray-800 mb-2\">{error.message}</h3>\n\n                      {/* Details */}\n                      <div className=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600 mb-3\">\n                        <div>\n                          <span className=\"font-medium\">Timestamp:</span> {error.timestamp.toLocaleString()}\n                        </div>\n                        {error.componentName && (\n                          <div>\n                            <span className=\"font-medium\">Component:</span> {error.componentName}\n                          </div>\n                        )}\n                        {error.browser && (\n                          <div>\n                            <span className=\"font-medium\">Browser:</span> {error.browser}\n                          </div>\n                        )}\n                        {error.url && (\n                          <div className=\"md:col-span-2 truncate\">\n                            <span className=\"font-medium\">URL:</span> {error.url}\n                          </div>\n                        )}\n                        {error.userAction && (\n                          <div>\n                            <span className=\"font-medium\">User Action:</span> {error.userAction}\n                          </div>\n                        )}\n                        {error.applicationId && (\n                          <div>\n                            <span className=\"font-medium\">Application ID:</span> {error.applicationId}\n                          </div>\n                        )}\n                      </div>\n\n                      {/* Stack Trace */}\n                      {error.stack && (\n                        <details className=\"mb-3\">\n                          <summary className=\"cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900\">\n                            Stack Trace\n                          </summary>\n                          <pre className=\"mt-2 p-3 bg-gray-100 rounded text-xs overflow-x-auto\">\n                            {error.stack}\n                          </pre>\n                        </details>\n                      )}\n\n                      {/* Metadata */}\n                      {error.metadata && Object.keys(error.metadata).length > 0 && (\n                        <details className=\"mb-3\">\n                          <summary className=\"cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900\">\n                            Additional Data\n                          </summary>\n                          <pre className=\"mt-2 p-3 bg-gray-100 rounded text-xs overflow-x-auto\">\n                            {JSON.stringify(error.metadata, null, 2)}\n                          </pre>\n                        </details>\n                      )}\n\n                      {/* Resolution Info */}\n                      {error.resolved && (\n                        <div className=\"p-3 bg-green-50 border border-green-200 rounded-lg\">\n                          <div className=\"text-sm text-gray-700\">\n                            <span className=\"font-medium\">Resolved by:</span> {error.resolvedBy}\n                            {error.resolvedAt && (\n                              <span className=\"ml-4\">\n                                <span className=\"font-medium\">at:</span> {error.resolvedAt.toLocaleString()}\n                              </span>\n                            )}\n                          </div>\n                          {error.notes && (\n                            <div className=\"mt-2 text-sm text-gray-600\">\n                              <span className=\"font-medium\">Notes:</span> {error.notes}\n                            </div>\n                          )}\n                        </div>\n                      )}\n                    </div>\n\n                    {/* Actions */}\n                    <div className=\"flex flex-col gap-2 ml-4\">\n                      {!error.resolved && (\n                        <button\n                          onClick={() => handleResolveClick(error)}\n                          className=\"px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm\"\n                        >\n                          Resolve\n                        </button>\n                      )}\n                      <button\n                        onClick={() => {\n                          if (confirm('Are you sure you want to delete this error?')) {\n                            deleteError(error.id);\n                          }\n                        }}\n                        className=\"px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors text-sm\"\n                      >\n                        Delete\n                      </button>\n                    </div>\n                  </div>\n                </div>\n              ))}\n            </div>\n          )}\n        </div>\n      </div>\n\n      {/* Resolve Modal */}\n      {resolveModalOpen && selectedError && (\n        <div className=\"fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4\">\n          <div className=\"bg-white rounded-lg shadow-2xl max-w-md w-full p-6\">\n            <h2 className=\"text-2xl font-bold text-gray-800 mb-4\">Resolve Error</h2>\n\n            <div className=\"mb-4\">\n              <p className=\"text-sm text-gray-600 mb-2\">Error: {selectedError.message}</p>\n            </div>\n\n            <div className=\"mb-4\">\n              <label className=\"block text-sm font-medium text-gray-700 mb-2\">\n                Your Name <span className=\"text-red-500\">*</span>\n              </label>\n              <input\n                type=\"text\"\n                value={resolverName}\n                onChange={(e) => setResolverName(e.target.value)}\n                className=\"w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent\"\n                placeholder=\"Enter your name\"\n              />\n            </div>\n\n            <div className=\"mb-6\">\n              <label className=\"block text-sm font-medium text-gray-700 mb-2\">\n                Resolution Notes (optional)\n              </label>\n              <textarea\n                value={resolveNotes}\n                onChange={(e) => setResolveNotes(e.target.value)}\n                rows={3}\n                className=\"w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent\"\n                placeholder=\"Describe how the error was resolved...\"\n              />\n            </div>\n\n            <div className=\"flex gap-3\">\n              <button\n                onClick={handleResolveSubmit}\n                disabled={!resolverName.trim()}\n                className=\"flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed\"\n              >\n                Mark as Resolved\n              </button>\n              <button\n                onClick={() => {\n                  setResolveModalOpen(false);\n                  setSelectedError(null);\n                  setResolverName('');\n                  setResolveNotes('');\n                }}\n                className=\"flex-1 px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors\"\n              >\n                Cancel\n              </button>\n            </div>\n          </div>\n        </div>\n      )}\n    </div>\n  );\n};\n\nexport default ErrorDashboard;\n"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 44995,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 7026
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:42:31.139Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:42:36.378Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_016mRSqNzrYiZDePdzGdf67A",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_0195744HDYdvyXR8UdxD2WTN",
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Create error types and interfaces",
+                "status": "completed",
+                "activeForm": "Creating error types and interfaces"
+              },
+              {
+                "content": "Implement ErrorLogger service",
+                "status": "completed",
+                "activeForm": "Implementing ErrorLogger service"
+              },
+              {
+                "content": "Create ErrorContext for global error management",
+                "status": "completed",
+                "activeForm": "Creating ErrorContext for global error management"
+              },
+              {
+                "content": "Build ErrorDashboard component",
+                "status": "completed",
+                "activeForm": "Building ErrorDashboard component"
+              },
+              {
+                "content": "Add ErrorBoundary component for React errors",
+                "status": "in_progress",
+                "activeForm": "Adding ErrorBoundary component for React errors"
+              },
+              {
+                "content": "Add error logging to existing components",
+                "status": "pending",
+                "activeForm": "Adding error logging to existing components"
+              },
+              {
+                "content": "Add route and navigation for Error Dashboard",
+                "status": "pending",
+                "activeForm": "Adding route and navigation for Error Dashboard"
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 7063,
+        "cache_read_input_tokens": 45307,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 7063,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 270
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:42:36.429Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:42:39.255Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01DMtnb35T1jhMqRd88XUFT4",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I'll create an ErrorBoundary component to catch React component errors:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 52370,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:42:53.004Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01DMtnb35T1jhMqRd88XUFT4",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01LAFZ27BzLGLKGj9UFmMBxj",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/components/ErrorBoundary.tsx",
+            "content": "import React, { Component, ErrorInfo, ReactNode } from 'react';\nimport { ErrorLogger } from '../utils/errorLogger';\n\ninterface Props {\n  children: ReactNode;\n  fallback?: ReactNode;\n}\n\ninterface State {\n  hasError: boolean;\n  error: Error | null;\n  errorInfo: ErrorInfo | null;\n}\n\nclass ErrorBoundary extends Component<Props, State> {\n  constructor(props: Props) {\n    super(props);\n    this.state = {\n      hasError: false,\n      error: null,\n      errorInfo: null,\n    };\n  }\n\n  static getDerivedStateFromError(error: Error): State {\n    return {\n      hasError: true,\n      error,\n      errorInfo: null,\n    };\n  }\n\n  componentDidCatch(error: Error, errorInfo: ErrorInfo) {\n    // Log error to our error logging system\n    ErrorLogger.logError(error.message, {\n      severity: 'critical',\n      category: 'ui',\n      error,\n      componentName: errorInfo.componentStack?.split('\\n')[1]?.trim() || 'Unknown Component',\n      metadata: {\n        componentStack: errorInfo.componentStack,\n        digest: (errorInfo as any).digest,\n      },\n    });\n\n    this.setState({\n      errorInfo,\n    });\n\n    // Also log to console in development\n    if (import.meta.env.DEV) {\n      console.error('Error caught by ErrorBoundary:', error, errorInfo);\n    }\n  }\n\n  handleReset = () => {\n    this.setState({\n      hasError: false,\n      error: null,\n      errorInfo: null,\n    });\n  };\n\n  render() {\n    if (this.state.hasError) {\n      // Custom fallback UI if provided\n      if (this.props.fallback) {\n        return this.props.fallback;\n      }\n\n      // Default error UI\n      return (\n        <div className=\"min-h-screen bg-gradient-to-br from-red-50 to-orange-50 flex items-center justify-center p-4\">\n          <div className=\"max-w-2xl w-full bg-white rounded-lg shadow-2xl p-8\">\n            <div className=\"flex items-center gap-4 mb-6\">\n              <div className=\"w-16 h-16 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0\">\n                <svg className=\"w-8 h-8 text-red-600\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path\n                    strokeLinecap=\"round\"\n                    strokeLinejoin=\"round\"\n                    strokeWidth={2}\n                    d=\"M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z\"\n                  />\n                </svg>\n              </div>\n              <div>\n                <h1 className=\"text-3xl font-bold text-gray-800\">Something went wrong</h1>\n                <p className=\"text-gray-600 mt-1\">We encountered an unexpected error</p>\n              </div>\n            </div>\n\n            <div className=\"bg-red-50 border border-red-200 rounded-lg p-4 mb-6\">\n              <p className=\"text-sm font-semibold text-red-800 mb-2\">Error Details:</p>\n              <p className=\"text-sm text-red-700 font-mono\">{this.state.error?.message}</p>\n            </div>\n\n            {this.state.errorInfo && import.meta.env.DEV && (\n              <details className=\"mb-6\">\n                <summary className=\"cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900 mb-2\">\n                  Component Stack (Development)\n                </summary>\n                <pre className=\"p-4 bg-gray-100 rounded text-xs overflow-x-auto text-gray-800\">\n                  {this.state.errorInfo.componentStack}\n                </pre>\n              </details>\n            )}\n\n            <div className=\"flex flex-col sm:flex-row gap-3\">\n              <button\n                onClick={this.handleReset}\n                className=\"flex-1 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors shadow-lg\"\n              >\n                Try Again\n              </button>\n              <button\n                onClick={() => (window.location.href = '/')}\n                className=\"flex-1 px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors shadow-lg\"\n              >\n                Go to Dashboard\n              </button>\n            </div>\n\n            <div className=\"mt-6 text-center\">\n              <p className=\"text-sm text-gray-600\">\n                This error has been automatically logged for our team to review.\n              </p>\n            </div>\n          </div>\n        </div>\n      );\n    }\n\n    return this.props.children;\n  }\n}\n\nexport default ErrorBoundary;\n"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 52370,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1448
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:42:53.046Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:42:57.469Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01UN9s5PZvWYGhb6SUC1K611",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01DwyQ8A3pkq583mCZxyJ8N3",
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Create error types and interfaces",
+                "status": "completed",
+                "activeForm": "Creating error types and interfaces"
+              },
+              {
+                "content": "Implement ErrorLogger service",
+                "status": "completed",
+                "activeForm": "Implementing ErrorLogger service"
+              },
+              {
+                "content": "Create ErrorContext for global error management",
+                "status": "completed",
+                "activeForm": "Creating ErrorContext for global error management"
+              },
+              {
+                "content": "Build ErrorDashboard component",
+                "status": "completed",
+                "activeForm": "Building ErrorDashboard component"
+              },
+              {
+                "content": "Add ErrorBoundary component for React errors",
+                "status": "completed",
+                "activeForm": "Adding ErrorBoundary component for React errors"
+              },
+              {
+                "content": "Add error logging to existing components",
+                "status": "in_progress",
+                "activeForm": "Adding error logging to existing components"
+              },
+              {
+                "content": "Add route and navigation for Error Dashboard",
+                "status": "pending",
+                "activeForm": "Adding route and navigation for Error Dashboard"
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 1487,
+        "cache_read_input_tokens": 52682,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1487,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 270
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:42:57.509Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:15.802Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_014YG9nfmhZixUt9kTcXG7yd",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I'll update the App.tsx to integrate ErrorProvider, ErrorBoundary, and add the error dashboard route:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 54169,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:16.419Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_014YG9nfmhZixUt9kTcXG7yd",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01PCCLV75tMAM4czDwq8Nri1",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/App.tsx"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 312,
+        "cache_read_input_tokens": 54169,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 312,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 95
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:16.458Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:23.375Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01QMVrP9r1oXFEChHEkmUWeP",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01SKJ7SWgG1Rxw1Q2hWytTKx",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/App.tsx",
+            "old_string": "import React from 'react';\nimport { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';\nimport { ApplicationProvider } from './context/ApplicationContext';\nimport Dashboard from './components/Dashboard';\nimport SubmissionForm from './components/SubmissionForm';\nimport ReviewForm from './components/ReviewForm';\nimport Analytics from './components/Analytics';\n\nconst basePath = import.meta.env.VITE_BASE_PATH || '/';\n\nfunction App() {\n  return (\n    <ApplicationProvider>\n      <BrowserRouter basename={basePath}>\n        <div className=\"min-h-screen\">\n          <Routes>\n            <Route path=\"/\" element={<Navigate to=\"/dashboard\" replace />} />\n            <Route path=\"/dashboard\" element={<Dashboard />} />\n            <Route path=\"/submit\" element={<SubmissionForm />} />\n            <Route path=\"/review\" element={<ReviewForm />} />\n            <Route path=\"/analytics\" element={<Analytics />} />\n          </Routes>",
+            "new_string": "import React from 'react';\nimport { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';\nimport { ApplicationProvider } from './context/ApplicationContext';\nimport { ErrorProvider } from './context/ErrorContext';\nimport ErrorBoundary from './components/ErrorBoundary';\nimport Dashboard from './components/Dashboard';\nimport SubmissionForm from './components/SubmissionForm';\nimport ReviewForm from './components/ReviewForm';\nimport Analytics from './components/Analytics';\nimport ErrorDashboard from './components/ErrorDashboard';\n\nconst basePath = import.meta.env.VITE_BASE_PATH || '/';\n\nfunction App() {\n  return (\n    <ErrorProvider>\n      <ErrorBoundary>\n        <ApplicationProvider>\n          <BrowserRouter basename={basePath}>\n            <div className=\"min-h-screen\">\n              <Routes>\n                <Route path=\"/\" element={<Navigate to=\"/dashboard\" replace />} />\n                <Route path=\"/dashboard\" element={<Dashboard />} />\n                <Route path=\"/submit\" element={<SubmissionForm />} />\n                <Route path=\"/review\" element={<ReviewForm />} />\n                <Route path=\"/analytics\" element={<Analytics />} />\n                <Route path=\"/errors\" element={<ErrorDashboard />} />\n              </Routes>"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 772,
+        "cache_read_input_tokens": 54481,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 772,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 673
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:23.426Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:28.971Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01UyPHpinKCzXNRukvzXGQ8C",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01X7J9yyVrES3dRyNSknWVck",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/App.tsx",
+            "old_string": "          {/* Footer with Acknowledgment */}\n          <footer className=\"fixed bottom-4 left-0 right-0 flex justify-center pointer-events-none z-50\">\n            <div className=\"flex justify-center pointer-events-auto\">\n              <p className=\"text-xs sm:text-sm font-bold px-2 sm:px-3 py-1 rounded-md shadow-lg border-l-4 border-purple-light animate-pulse bg-white\">\n                <span className=\"bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent\">\n                  ✨ Built by Leona - Vibe coding Agent from HCL Software\n                </span>\n              </p>\n            </div>\n          </footer>\n        </div>\n      </BrowserRouter>\n    </ApplicationProvider>\n  );\n}",
+            "new_string": "              {/* Footer with Acknowledgment */}\n              <footer className=\"fixed bottom-4 left-0 right-0 flex justify-center pointer-events-none z-50\">\n                <div className=\"flex justify-center pointer-events-auto\">\n                  <p className=\"text-xs sm:text-sm font-bold px-2 sm:px-3 py-1 rounded-md shadow-lg border-l-4 border-purple-light animate-pulse bg-white\">\n                    <span className=\"bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent\">\n                      ✨ Built by Leona - Vibe coding Agent from HCL Software\n                    </span>\n                  </p>\n                </div>\n              </footer>\n            </div>\n          </BrowserRouter>\n        </ApplicationProvider>\n      </ErrorBoundary>\n    </ErrorProvider>\n  );\n}"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 5,
+        "cache_creation_input_tokens": 1199,
+        "cache_read_input_tokens": 55253,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1199,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 566
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:29.019Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:31.152Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01XD3vQxwH6YjNwHfewgYrBF",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I'll add a link to the Error Dashboard in the main Dashboard component:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 5,
+        "cache_creation_input_tokens": 970,
+        "cache_read_input_tokens": 56452,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 970,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:39.321Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01XD3vQxwH6YjNwHfewgYrBF",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01JKLyAS1ssj9ZYr5sm6TzNq",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/components/Dashboard.tsx",
+            "old_string": "            <div className=\"flex gap-3\">\n              <button\n                onClick={() => navigate('/analytics')}\n                className=\"px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-lg flex items-center gap-2\"\n              >\n                <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z\" />\n                </svg>\n                Analytics\n              </button>\n              <button\n                onClick={() => navigate('/submit')}\n                className=\"px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors shadow-lg\"\n              >\n                + New Application\n              </button>\n            </div>",
+            "new_string": "            <div className=\"flex gap-3\">\n              <button\n                onClick={() => navigate('/analytics')}\n                className=\"px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-lg flex items-center gap-2\"\n              >\n                <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z\" />\n                </svg>\n                Analytics\n              </button>\n              <button\n                onClick={() => navigate('/errors')}\n                className=\"px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors shadow-lg flex items-center gap-2\"\n              >\n                <svg className=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z\" />\n                </svg>\n                Errors\n              </button>\n              <button\n                onClick={() => navigate('/submit')}\n                className=\"px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors shadow-lg\"\n              >\n                + New Application\n              </button>\n            </div>"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 5,
+        "cache_creation_input_tokens": 970,
+        "cache_read_input_tokens": 56452,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 970,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1157
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:39.369Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:41.770Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_012r51K5rmiXta1LwTHphpwE",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now let's add error logging to the ApplicationContext to demonstrate how errors are caught:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 2021,
+        "cache_read_input_tokens": 57422,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2021,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:42.232Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_012r51K5rmiXta1LwTHphpwE",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_013uVMgcC4G7n7ZSjiYRtaKv",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/context/ApplicationContext.tsx",
+            "limit": 50
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 2021,
+        "cache_read_input_tokens": 57422,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2021,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:42.310Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:46.341Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_011e7TQMY465UCMK9ht9tJDu",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01HYzHGkN3JrJh6jmsthhbK6",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/context/ApplicationContext.tsx",
+            "old_string": "import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';\nimport {\n  Application,\n  Comment,\n  Task,\n  FileUpload,\n  StageProgress,\n  StageType,\n  CandidateInfo,\n  Interview,\n  STAGE_CONFIGS,\n} from '../types';",
+            "new_string": "import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';\nimport {\n  Application,\n  Comment,\n  Task,\n  FileUpload,\n  StageProgress,\n  StageType,\n  CandidateInfo,\n  Interview,\n  STAGE_CONFIGS,\n} from '../types';\nimport { logError, logValidationError } from '../utils/errorLogger';"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 1025,
+        "cache_read_input_tokens": 59443,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1025,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 309
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:46.387Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:49.104Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_0183tHZRu3KzQieh54doXDGH",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now let's read more of the ApplicationContext to add error logging to key operations:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 3,
+        "cache_creation_input_tokens": 540,
+        "cache_read_input_tokens": 60468,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 540,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:49.878Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_0183tHZRu3KzQieh54doXDGH",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_016rDQoV1mnEyB7Dc1Y6ebsg",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/context/ApplicationContext.tsx",
+            "offset": 38,
+            "limit": 40
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 3,
+        "cache_creation_input_tokens": 540,
+        "cache_read_input_tokens": 60468,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 540,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 124
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:49.913Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:53.827Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01ABe3oRWvK41BiDSBG3J3gv",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01NksS78ph5dNZ7cdNSjEGdh",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/context/ApplicationContext.tsx",
+            "old_string": "        }));\n        setApplications(applicationsWithDates);\n      } catch (error) {\n        console.error('Error loading applications from storage:', error);\n      }\n    }\n  }, []);",
+            "new_string": "        }));\n        setApplications(applicationsWithDates);\n      } catch (error) {\n        console.error('Error loading applications from storage:', error);\n        logError(\n          'Failed to load applications from localStorage',\n          error instanceof Error ? error : new Error(String(error)),\n          'ApplicationContext'\n        );\n      }\n    }\n  }, []);"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 967,
+        "cache_read_input_tokens": 61008,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 967,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 262
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:53.874Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:43:56.816Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01UFT3fm1vFrvpqUFvFriSez",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01GWqsJMYjbyRvkQSwTMdnny",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/context/ApplicationContext.tsx",
+            "offset": 74,
+            "limit": 30
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 540,
+        "cache_read_input_tokens": 61975,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 540,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 106
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:43:56.850Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:00.918Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Q6UayvFSEjvpBhu3ETp4aQ",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01G2G88x2h2Dx6ButAoCxPvv",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/context/ApplicationContext.tsx",
+            "old_string": "  // Save to localStorage whenever applications change\n  useEffect(() => {\n    if (applications.length > 0) {\n      localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));\n    }\n  }, [applications]);",
+            "new_string": "  // Save to localStorage whenever applications change\n  useEffect(() => {\n    if (applications.length > 0) {\n      try {\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));\n      } catch (error) {\n        logError(\n          'Failed to save applications to localStorage',\n          error instanceof Error ? error : new Error(String(error)),\n          'ApplicationContext'\n        );\n      }\n    }\n  }, [applications]);"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 609,
+        "cache_read_input_tokens": 62515,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 609,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 289
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:00.965Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:03.162Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01QELw1PH8VikHttDzGRTpph",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now let's add error logging to the SubmissionForm component for validation errors:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 605,
+        "cache_read_input_tokens": 63124,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 605,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:03.632Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01QELw1PH8VikHttDzGRTpph",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_016LEaD4F8GqDWJPiBFjUCpF",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/components/SubmissionForm.tsx",
+            "limit": 50
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 605,
+        "cache_read_input_tokens": 63124,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 605,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:03.711Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:08.210Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01SDQjyg33JziBfuW9r9BBif",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01P9qBay31x9pSddMQzvbefY",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/components/SubmissionForm.tsx",
+            "old_string": "import React, { useState } from 'react';\nimport { useApplicationContext } from '../context/ApplicationContext';\nimport { CandidateInfo, AVAILABLE_ROLES, DEPARTMENTS } from '../types';\nimport { useNavigate } from 'react-router-dom';",
+            "new_string": "import React, { useState } from 'react';\nimport { useApplicationContext } from '../context/ApplicationContext';\nimport { CandidateInfo, AVAILABLE_ROLES, DEPARTMENTS } from '../types';\nimport { useNavigate } from 'react-router-dom';\nimport { logValidationError, logError } from '../utils/errorLogger';"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 987,
+        "cache_read_input_tokens": 63729,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 987,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 273
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:08.258Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:11.950Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Jx2kbdBwh5LqyjYLihpTWi",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_0124zjff5zJdfoUf6sxTxp5a",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/components/SubmissionForm.tsx",
+            "offset": 46,
+            "limit": 40
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 480,
+        "cache_read_input_tokens": 64716,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 480,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 108
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:11.985Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:20.760Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01YAAD3zxmfubdMfUkRLjgMA",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_012tBfa5riVgSuTML2usYWKe",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/components/SubmissionForm.tsx",
+            "old_string": "  const validateForm = (): boolean => {\n    const newErrors: Record<string, string> = {};\n\n    if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';\n    if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required';\n    if (!formData.email.trim()) {\n      newErrors.email = 'Email is required';\n    } else if (!/\\S+@\\S+\\.\\S+/.test(formData.email)) {\n      newErrors.email = 'Email is invalid';\n    }\n    if (!formData.phone.trim()) newErrors.phone = 'Phone is required';\n    if (!formData.location.trim()) newErrors.location = 'Location is required';\n    if (formData.yearsOfExperience < 0) newErrors.yearsOfExperience = 'Experience cannot be negative';\n    if (!roleAppliedFor) newErrors.roleAppliedFor = 'Please select a role';\n    if (!department) newErrors.department = 'Please select a department';\n\n    setErrors(newErrors);\n    return Object.keys(newErrors).length === 0;\n  };",
+            "new_string": "  const validateForm = (): boolean => {\n    const newErrors: Record<string, string> = {};\n\n    if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';\n    if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required';\n    if (!formData.email.trim()) {\n      newErrors.email = 'Email is required';\n    } else if (!/\\S+@\\S+\\.\\S+/.test(formData.email)) {\n      newErrors.email = 'Email is invalid';\n    }\n    if (!formData.phone.trim()) newErrors.phone = 'Phone is required';\n    if (!formData.location.trim()) newErrors.location = 'Location is required';\n    if (formData.yearsOfExperience < 0) newErrors.yearsOfExperience = 'Experience cannot be negative';\n    if (!roleAppliedFor) newErrors.roleAppliedFor = 'Please select a role';\n    if (!department) newErrors.department = 'Please select a department';\n\n    setErrors(newErrors);\n\n    // Log validation errors\n    if (Object.keys(newErrors).length > 0) {\n      logValidationError(\n        'Application submission form validation failed',\n        'SubmissionForm',\n        { errors: newErrors, formData: { ...formData, email: formData.email ? '[REDACTED]' : '' } }\n      );\n    }\n\n    return Object.keys(newErrors).length === 0;\n  };"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 643,
+        "cache_read_input_tokens": 65196,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 643,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 791
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:20.810Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:26.740Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_011y29NR9EmJVM6HZVKKH1ig",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01Vpm9vyfKsq1twtuP8m2t1b",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/components/SubmissionForm.tsx",
+            "old_string": "  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {\n    const files = event.target.files;\n    if (files) {\n      Array.from(files).forEach(file => {\n        const reader = new FileReader();\n        reader.onload = (e) => {\n          const url = e.target?.result as string;\n          setUploadedFiles(prev => [...prev, {\n            name: file.name,\n            size: file.size,\n            type: file.type,\n            url: url,\n          }]);\n        };\n        reader.readAsDataURL(file);\n      });\n    }\n  };",
+            "new_string": "  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {\n    const files = event.target.files;\n    if (files) {\n      Array.from(files).forEach(file => {\n        const reader = new FileReader();\n        reader.onload = (e) => {\n          const url = e.target?.result as string;\n          setUploadedFiles(prev => [...prev, {\n            name: file.name,\n            size: file.size,\n            type: file.type,\n            url: url,\n          }]);\n        };\n        reader.onerror = () => {\n          logError(\n            `Failed to read file: ${file.name}`,\n            new Error('FileReader error'),\n            'SubmissionForm'\n          );\n        };\n        reader.readAsDataURL(file);\n      });\n    }\n  };"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1451,
+        "cache_read_input_tokens": 65839,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1451,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 498
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:26.789Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:33.146Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_018abBtyQcWjh1VfEU8nkYrh",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01QBXBJ47aucdwkux7igDz69",
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Create error types and interfaces",
+                "status": "completed",
+                "activeForm": "Creating error types and interfaces"
+              },
+              {
+                "content": "Implement ErrorLogger service",
+                "status": "completed",
+                "activeForm": "Implementing ErrorLogger service"
+              },
+              {
+                "content": "Create ErrorContext for global error management",
+                "status": "completed",
+                "activeForm": "Creating ErrorContext for global error management"
+              },
+              {
+                "content": "Build ErrorDashboard component",
+                "status": "completed",
+                "activeForm": "Building ErrorDashboard component"
+              },
+              {
+                "content": "Add ErrorBoundary component for React errors",
+                "status": "completed",
+                "activeForm": "Adding ErrorBoundary component for React errors"
+              },
+              {
+                "content": "Add error logging to existing components",
+                "status": "completed",
+                "activeForm": "Adding error logging to existing components"
+              },
+              {
+                "content": "Add route and navigation for Error Dashboard",
+                "status": "completed",
+                "activeForm": "Adding route and navigation for Error Dashboard"
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 927,
+        "cache_read_input_tokens": 67290,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 927,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 268
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:33.189Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:36.515Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01XY7VWpREJenNbo6e6aksxf",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Perfect! Now let's test the implementation by checking if there are any TypeScript errors:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 310,
+        "cache_read_input_tokens": 68217,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 310,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:37.459Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01XY7VWpREJenNbo6e6aksxf",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_017recm9pL3FcNnYnxvvb6Rs",
+          "name": "Bash",
+          "input": {
+            "command": "npm run build 2>&1 | head -100",
+            "description": "Build project to check for TypeScript errors",
+            "timeout": 60000
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 310,
+        "cache_read_input_tokens": 68217,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 310,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 137
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:44.418Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:46.591Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Qdvj7Y833hCiWNhfMNVNpC",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Let me fix the TypeScript error in SubmissionForm:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1,
+        "cache_creation_input_tokens": 587,
+        "cache_read_input_tokens": 68527,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 587,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 7
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:47.438Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Qdvj7Y833hCiWNhfMNVNpC",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_018TgUrW9jAeLb92BEcHuHM2",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/src/components/SubmissionForm.tsx",
+            "offset": 88,
+            "limit": 30
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1,
+        "cache_creation_input_tokens": 587,
+        "cache_read_input_tokens": 68527,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 587,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 122
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:47.475Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:53.316Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01RHcYHdFFJuTfWAozaCYZqb",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01DYe6EpFojqUXHvi33GqVBX",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/components/SubmissionForm.tsx",
+            "old_string": "  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (validateForm()) {\n      const newApp = {\n        candidateInfo: formData,\n        roleAppliedFor,\n        department,\n        currentStage: 'resume_review',\n        status: 'pending' as const,\n        comments: [],\n        tasks: [],\n        files: [],\n        priority: 'medium' as const,\n      };\n\n      addApplication(newApp);",
+            "new_string": "  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (validateForm()) {\n      const newApp = {\n        candidateInfo: formData,\n        roleAppliedFor,\n        department,\n        currentStage: 'resume_review' as const,\n        status: 'pending' as const,\n        comments: [],\n        tasks: [],\n        files: [],\n        priority: 'medium' as const,\n      };\n\n      addApplication(newApp);"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1,
+        "cache_creation_input_tokens": 588,
+        "cache_read_input_tokens": 69114,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 588,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 368
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:44:53.366Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:55.804Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Qwd2UbVNLJWDi5rvAwG332",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now let's build again to check if the error is resolved:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1,
+        "cache_creation_input_tokens": 700,
+        "cache_read_input_tokens": 69702,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 700,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:44:56.579Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Qwd2UbVNLJWDi5rvAwG332",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01EgfXU1YdDNhP3pPPZktbvs",
+          "name": "Bash",
+          "input": {
+            "command": "npm run build 2>&1 | grep -E \"(error|built in|dist)\" | head -20",
+            "description": "Build project and check for errors",
+            "timeout": 60000
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1,
+        "cache_creation_input_tokens": 700,
+        "cache_read_input_tokens": 69702,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 700,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:45:01.800Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:04.925Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01L6biKFHr5zbEvkmvYVQAkJ",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Good! The main error is fixed. These are just unused variable warnings. Let me clean those up quickly:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 419,
+        "cache_read_input_tokens": 70402,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 419,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:07.182Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01L6biKFHr5zbEvkmvYVQAkJ",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01D6m26kMs7Gg154xGhyqdXn",
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/home/node/txai-projects/project/src/context/ApplicationContext.tsx",
+            "old_string": "import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';\nimport {\n  Application,\n  Comment,\n  Task,\n  FileUpload,\n  StageProgress,\n  StageType,\n  CandidateInfo,\n  Interview,\n  STAGE_CONFIGS,\n} from '../types';\nimport { logError, logValidationError } from '../utils/errorLogger';",
+            "new_string": "import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';\nimport {\n  Application,\n  Comment,\n  Task,\n  FileUpload,\n  StageProgress,\n  StageType,\n  Interview,\n  STAGE_CONFIGS,\n} from '../types';\nimport { logError } from '../utils/errorLogger';"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 419,
+        "cache_read_input_tokens": 70402,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 419,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 337
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:45:07.230Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:11.258Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01RPiqazvss9ffHxmxat9UT9",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01DwxAW5v2WDDAHGfvAbPvKc",
+          "name": "Bash",
+          "input": {
+            "command": "npm run build 2>&1 | tail -5",
+            "description": "Check final build status",
+            "timeout": 60000
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 551,
+        "cache_read_input_tokens": 70821,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 551,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 25
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:45:16.396Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:18.597Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Tzp3dEaWeznKXSsp2v52xv",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "These are minor warnings. Let me check if the dev server is still running or if we need to start it:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 391,
+        "cache_read_input_tokens": 71372,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 391,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:19.331Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Tzp3dEaWeznKXSsp2v52xv",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01AB2TmrWMAjWwJ3U2nQtc5w",
+          "name": "Bash",
+          "input": {
+            "command": "ps aux | grep \"vite\\|node\" | grep -v grep | head -5",
+            "description": "Check if Vite dev server is running"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 391,
+        "cache_read_input_tokens": 71372,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 391,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 120
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:45:19.421Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:21.600Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_015p75YvxBv2nZWEAWNpyJNG",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "The application server is not running. Let me check the correct directory and start it:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 373,
+        "cache_read_input_tokens": 71763,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 373,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:23.013Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_015p75YvxBv2nZWEAWNpyJNG",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01VUYWGFKxGRWWRbXH2GfiLd",
+          "name": "Bash",
+          "input": {
+            "command": "npm run dev > /dev/null 2>&1 &\necho \"Dev server started in background\"\nsleep 3\ncurl -s http://localhost:5173 | head -20",
+            "description": "Start dev server and verify it's running",
+            "timeout": 30000
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 373,
+        "cache_read_input_tokens": 71763,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 373,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:45:23.143Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:26.923Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_015RCpwqCwRdWnuPHHAdwoyA",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01EX6aimdezMMDtriSAj1Fov",
+          "name": "Bash",
+          "input": {
+            "command": "sleep 5 && curl -s http://localhost:5173 | head -15",
+            "description": "Check if dev server is responding",
+            "timeout": 10000
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 183,
+        "cache_read_input_tokens": 72136,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 183,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 110
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:45:33.625Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:36.566Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01Kc8XH8vo53RHxsAaZAXRgS",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_015VRaC96NUiTYmiVdx8NMaZ",
+          "name": "Bash",
+          "input": {
+            "command": "lsof -ti:5173 2>/dev/null | head -1",
+            "description": "Check if port 5173 is in use"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1,
+        "cache_creation_input_tokens": 135,
+        "cache_read_input_tokens": 72319,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 135,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 95
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:45:39.190Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:45:42.283Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01XYohMFaEjgxnoQxVNQcACw",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Great! The dev server is running. Now let me create a simple demonstration file to show how to use the error logging system:"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 109,
+        "cache_read_input_tokens": 72454,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 109,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:46:13.571Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_01XYohMFaEjgxnoQxVNQcACw",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_0124RoZGpb2jAVQk1P4GkPwF",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/node/txai-projects/project/ERROR_LOGGING_GUIDE.md",
+            "content": "# Error Logging System - User Guide\n\nThis HR Case Management System now includes a comprehensive error logging and monitoring system.\n\n## Features\n\n### 1. **Automatic Error Capture**\n- Global error handler catches unhandled JavaScript errors\n- Promise rejection handler catches async errors\n- React ErrorBoundary catches component rendering errors\n- Manual error logging in critical operations\n\n### 2. **Error Dashboard** (`/errors`)\nAccess the Error Dashboard from the main Dashboard to view:\n- **Statistics**: Total errors, unresolved errors, critical/high counts, last 24 hours\n- **Filtering**: By severity (critical/high/medium/low), category, and resolution status\n- **Error Details**: Full stack traces, browser info, URL, component name, timestamps\n- **Resolution Management**: Mark errors as resolved with notes\n- **CSV Export**: Download error logs for external analysis\n- **Bulk Operations**: Clear all logs when needed\n\n### 3. **Error Severity Levels**\n- **Critical**: System crashes, data loss, security issues\n- **High**: Major functionality broken, API failures\n- **Medium**: Non-critical features affected, network issues\n- **Low**: Validation errors, user input issues\n\n### 4. **Error Categories**\n- **UI**: Component rendering errors, display issues\n- **API**: Backend communication failures\n- **Validation**: Form validation errors, data validation\n- **Network**: Connectivity issues, timeout errors\n- **System**: General system errors, storage issues\n- **User Action**: User-triggered errors\n\n## Using the Error Logger\n\n### Automatic Logging (Already Configured)\n\nThe system automatically logs:\n- React component crashes (via ErrorBoundary)\n- Unhandled promise rejections\n- Global JavaScript errors\n- localStorage failures in ApplicationContext\n- File upload failures in SubmissionForm\n- Form validation errors in SubmissionForm\n\n### Manual Logging in Your Code\n\nImport the error logger:\n```typescript\nimport {\n  logError,\n  logValidationError,\n  logApiError,\n  logNetworkError,\n  logUserActionError\n} from '../utils/errorLogger';\n```\n\n#### Examples:\n\n**1. Log a general error:**\n```typescript\ntry {\n  // Some operation\n} catch (error) {\n  logError('Operation failed', error, 'ComponentName');\n}\n```\n\n**2. Log a validation error:**\n```typescript\nif (!isValid) {\n  logValidationError(\n    'Invalid email format',\n    'SubmissionForm',\n    { email: userEmail }\n  );\n}\n```\n\n**3. Log an API error:**\n```typescript\ntry {\n  const response = await fetch('/api/endpoint');\n} catch (error) {\n  logApiError('API request failed', error, 'DataFetcher');\n}\n```\n\n**4. Log a network error:**\n```typescript\nif (navigator.onLine === false) {\n  logNetworkError('No internet connection', new Error('Offline'));\n}\n```\n\n**5. Log a user action error:**\n```typescript\nlogUserActionError(\n  'Failed to delete application',\n  'User clicked delete button',\n  'Dashboard'\n);\n```\n\n### Advanced Logging with Full Options\n\n```typescript\nimport { ErrorLogger } from '../utils/errorLogger';\n\nErrorLogger.logError('Custom error message', {\n  severity: 'high',\n  category: 'api',\n  error: errorObject,\n  componentName: 'MyComponent',\n  userId: 'user123',\n  userAction: 'Clicked submit button',\n  applicationId: 'app456',\n  metadata: {\n    customField1: 'value1',\n    customField2: 'value2',\n  }\n});\n```\n\n## Error Dashboard Navigation\n\n1. **From Main Dashboard**: Click the red \"Errors\" button in the header\n2. **Direct URL**: Navigate to `/errors`\n\n## Error Resolution Workflow\n\n1. **View Error**: Click on an error in the Error Dashboard to expand details\n2. **Analyze**: Review stack trace, metadata, and context\n3. **Fix**: Make necessary code changes\n4. **Resolve**: Click \"Resolve\" button, enter your name and resolution notes\n5. **Verify**: Confirm the error doesn't recur\n6. **Clean Up**: Delete resolved errors or clear all logs periodically\n\n## Error Storage\n\n- Errors are stored in browser localStorage\n- Maximum 500 most recent errors kept\n- Errors persist across browser sessions\n- Use \"Clear All\" to reset error logs\n\n## Best Practices\n\n### 1. **Error Logging**\n- Log errors at appropriate severity levels\n- Include meaningful context in error messages\n- Avoid logging sensitive user data (PII, passwords, tokens)\n- Use metadata for additional debugging information\n\n### 2. **Error Monitoring**\n- Check Error Dashboard regularly\n- Address critical and high severity errors immediately\n- Review error trends (last 24 hours metric)\n- Export logs for team review\n\n### 3. **Error Resolution**\n- Always add resolution notes when marking errors as resolved\n- Include what fixed the error\n- Document workarounds if permanent fix not possible\n- Track recurring error patterns\n\n### 4. **Performance**\n- Error logging is lightweight and non-blocking\n- Logs are written asynchronously\n- Automatic cleanup prevents storage overflow\n- Development mode includes console logging for debugging\n\n## Error Categories Breakdown\n\n### UI Errors\n- Component rendering failures\n- State management issues\n- DOM manipulation errors\n- CSS/styling conflicts\n\n### API Errors\n- Failed HTTP requests\n- Invalid API responses\n- Authentication failures\n- Timeout errors\n\n### Validation Errors\n- Form field validation failures\n- Data format mismatches\n- Required field violations\n- Business rule violations\n\n### Network Errors\n- Connection failures\n- DNS resolution errors\n- Offline mode issues\n- Slow network timeouts\n\n### System Errors\n- localStorage quota exceeded\n- Browser compatibility issues\n- Memory limitations\n- Unknown errors\n\n### User Action Errors\n- Invalid user operations\n- Permission violations\n- Unsupported actions\n- Concurrent operation conflicts\n\n## Accessing Error Context in Components\n\nUse the ErrorContext to log errors from components:\n\n```typescript\nimport { useErrorContext } from '../context/ErrorContext';\n\nconst MyComponent: React.FC = () => {\n  const { logError } = useErrorContext();\n\n  const handleOperation = () => {\n    try {\n      // operation\n    } catch (error) {\n      logError('Operation failed', {\n        severity: 'high',\n        category: 'system',\n        error: error as Error,\n        componentName: 'MyComponent',\n      });\n    }\n  };\n\n  return <div>...</div>;\n};\n```\n\n## Troubleshooting\n\n### Error Dashboard Not Loading\n- Check browser console for errors\n- Clear browser cache and reload\n- Verify localStorage is enabled\n- Check network connectivity\n\n### Errors Not Being Logged\n- Verify ErrorProvider wraps your app in App.tsx\n- Check browser console for ErrorLogger errors\n- Ensure localStorage has available space\n- Verify import statements are correct\n\n### Export Not Working\n- Check browser popup blocker settings\n- Verify file download permissions\n- Try different browser if issue persists\n\n## Future Enhancements\n\nPotential improvements for the error logging system:\n- Server-side error persistence\n- Email notifications for critical errors\n- Error analytics and trends\n- Automated error grouping\n- Integration with monitoring services (Sentry, LogRocket)\n- Real-time error alerts\n- Error replay functionality\n- Source map integration for production errors\n\n---\n\n**Note**: This error logging system is client-side only. For production applications, consider implementing server-side error logging and monitoring for comprehensive error tracking.\n"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 109,
+        "cache_read_input_tokens": 72454,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 109,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1887
+      },
+      "context_management": null
+    }
+  },
+  {
+    "type": "user",
+    "timestamp": "2026-05-28T07:46:13.616Z"
+  },
+  {
+    "type": "assistant",
+    "timestamp": "2026-05-28T07:46:30.719Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250929",
+      "id": "msg_bdrk_011SPQE1ETRhBPUB17xaYfXm",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Perfect! Now let me create a summary of what has been implemented:\n\n## Summary: Error Logging System Implementation Complete ✅\n\nI've successfully implemented a comprehensive error logging and monitoring system for your HR Case Management application. Here's what was added:\n\n### **Components Created:**\n\n1. **Error Types & Interfaces** (`src/types/index.ts`)\n   - `ErrorLog` interface with all error properties\n   - `ErrorSeverity` type (low, medium, high, critical)\n   - `ErrorCategory` type (ui, api, validation, network, system, user_action)\n\n2. **ErrorLogger Service** (`src/utils/errorLogger.ts`)\n   - Central logging utility with localStorage persistence\n   - Automatic browser detection\n   - Statistics calculation\n   - Convenience methods for different error types\n   - Keeps last 500 errors to prevent storage overflow\n\n3. **ErrorContext** (`src/context/ErrorContext.tsx`)\n   - Global error state management\n   - Automatic global error handlers for:\n     - Unhandled promise rejections\n     - Global JavaScript errors\n   - Methods: logError, resolveError, deleteError, clearAllErrors\n\n4. **ErrorBoundary Component** (`src/components/ErrorBoundary.tsx`)\n   - Catches React component rendering errors\n   - Automatic error logging\n   - User-friendly error UI with recovery options\n   - Shows stack trace in development mode\n\n5. **ErrorDashboard Component** (`src/components/ErrorDashboard.tsx`)\n   - **Statistics Cards**: Total errors, unresolved, critical, high, last 24h\n   - **Filters**: By severity, category, and resolution status\n   - **Error Display**: Expandable cards with full details\n   - **Stack Traces**: Collapsible stack traces and metadata\n   - **Resolution Management**: Mark errors as resolved with notes\n   - **Actions**: Resolve, delete individual errors, clear all\n   - **CSV Export**: Download filtered error logs\n   - Beautiful UI matching your app's design\n\n### **Integration:**\n\n1. **App.tsx**: \n   - Wrapped app with `ErrorProvider` and `ErrorBoundary`\n   - Added `/errors` route for Error Dashboard\n\n2. **Dashboard.tsx**:\n   - Added red \"Errors\" button in header for easy access\n\n3. **ApplicationContext.tsx**:\n   - Error logging for localStorage failures\n   - Automatic error capture on load/save failures\n\n4. **SubmissionForm.tsx**:\n   - Validation error logging\n   - File upload error handling\n\n### **Features:**\n\n✅ **Automatic Error Capture**: Catches unhandled errors, promise rejections, and React component crashes\n✅ **Manual Logging**: Easy-to-use API for logging errors in your code\n✅ **Severity Levels**: Critical, High, Medium, Low\n✅ **Categories**: UI, API, Validation, Network, System, User Action\n✅ **Rich Context**: Stack traces, component names, user actions, metadata\n✅ **Error Dashboard**: Beautiful UI for viewing and managing errors\n✅ **Filtering**: By severity, category, and resolution status\n✅ **Resolution Tracking**: Mark errors as resolved with notes\n✅ **Statistics**: Real-time error metrics\n✅ **CSV Export**: Export filtered errors for analysis\n✅ **Persistence**: Stored in localStorage (last 500 errors)\n✅ **Performance**: Non-blocking, asynchronous logging\n\n### **Access:**\n\n- **Navigate to Error Dashboard**: Click \"Errors\" button on main Dashboard\n- **Direct URL**: `/errors`\n\n### **Usage Examples:**\n\n```typescript\n// Import convenience methods\nimport { logError, logValidationError } from '../utils/errorLogger';\n\n// Log a general error\nlogError('Operation failed', error, 'ComponentName');\n\n// Log validation error\nlogValidationError('Invalid email', 'FormComponent', { email: value });\n\n// Or use ErrorContext in components\nconst { logError } = useErrorContext();\nlogError('Custom error', { severity: 'high', category: 'api' });\n```\n\n### **Documentation:**\n\nCreated `ERROR_LOGGING_GUIDE.md` with:\n- Complete feature overview\n- Usage instructions\n- Code examples\n- Best practices\n- Troubleshooting guide\n\nThe error logging system is now fully integrated and ready to help you monitor and debug your application! 🎉"
+        }
+      ],
+      "stop_reason": null,
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 1920,
+        "cache_read_input_tokens": 72563,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1920,
           "ephemeral_1h_input_tokens": 0
         },
         "output_tokens": 1
@@ -102,7 +2317,7 @@
   {
     "type": "result",
     "subtype": "success",
-    "timestamp": "2026-05-28T04:08:52.210Z",
-    "result": "Based on my analysis of your HR Case Management System, here's a comprehensive list of **Foundry Object Services** with their properties and types:\n\n---\n\n## **1. Application Object**\n**Description:** Main object for job applications with candidate information and workflow tracking\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique application identifier |\n| firstName | String | Yes | Candidate's first name |\n| lastName | String | Yes | Candidate's last name |\n| email | String | Yes | Candidate's email address |\n| phone | String | Yes | Candidate's phone number |\n| location | String | Yes | Candidate's current location |\n| yearsOfExperience | Number | Yes | Years of professional experience |\n| currentCompany | String | No | Current employer |\n| currentRole | String | No | Current job title |\n| linkedIn | String | No | LinkedIn profile URL |\n| portfolio | String | No | Portfolio/website URL |\n| expectedSalary | String | No | Expected salary range |\n| noticePeriod | String | No | Notice period in days/weeks |\n| coverLetter | String (Long Text) | No | Cover letter content |\n| roleAppliedFor | String | Yes | Position applied for |\n| department | String | Yes | Department for the role |\n| submittedAt | DateTime | Yes | Application submission timestamp |\n| currentStage | String | Yes | Current workflow stage (enum) |\n| status | String | Yes | Application status (enum: pending, in_progress, completed, rejected, on_hold, offered) |\n| assignedReviewer | String | No | Employee ID of assigned reviewer |\n| priority | String | Yes | Priority level (enum: low, medium, high) |\n\n---\n\n## **2. Comment Object**\n**Description:** Comments and notes added during the application review process\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique comment identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| author | String | Yes | Name of comment author |\n| authorRole | String | Yes | Role of comment author |\n| content | String (Long Text) | Yes | Comment text content |\n| timestamp | DateTime | Yes | Comment creation timestamp |\n| stageId | String | Yes | Stage where comment was added |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **3. Task Object**\n**Description:** Tasks assigned to team members for each application stage\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique task identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| title | String | Yes | Task title/description |\n| assignedTo | String | Yes | Employee name assigned to task |\n| assignedToRole | String | Yes | Role of assigned employee |\n| dueDate | DateTime | No | Task due date |\n| completed | Boolean | Yes | Task completion status (default: false) |\n| createdAt | DateTime | Yes | Task creation timestamp |\n| stageId | String | Yes | Stage associated with task |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **4. FileUpload Object**\n**Description:** Documents and files attached to applications\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique file identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| name | String | Yes | Original filename |\n| size | Number | Yes | File size in bytes |\n| type | String | Yes | MIME type (e.g., application/pdf) |\n| uploadedBy | String | Yes | Employee who uploaded the file |\n| uploadedAt | DateTime | Yes | Upload timestamp |\n| url | String | Yes | File storage URL or base64 data |\n| stageId | String | Yes | Stage where file was uploaded |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **5. Interview Object**\n**Description:** Scheduled interviews with date, time, and interviewer details\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique interview identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| stageId | String | Yes | Interview stage (phone_screening, manager_interview_1/2) |\n| scheduledDate | DateTime | Yes | Interview date and time |\n| duration | Number | Yes | Duration in minutes |\n| interviewers | String (JSON Array) | Yes | Array of interviewer names |\n| location | String | No | Physical location or \"Virtual\" |\n| meetingLink | String | No | Video conference link |\n| notes | String (Long Text) | No | Interview preparation notes |\n| createdAt | DateTime | Yes | Record creation timestamp |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **6. StageProgress Object**\n**Description:** Tracks progress through each workflow stage for an application\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique progress record identifier |\n| applicationId | String (Foreign Key) | Yes | Reference to Application object |\n| stageId | String | Yes | Stage identifier (enum) |\n| status | String | Yes | Stage status (enum: not_started, in_progress, completed, skipped) |\n| completedAt | DateTime | No | Stage completion timestamp |\n| completedBy | String | No | Employee who completed the stage |\n| notes | String (Long Text) | No | Stage completion notes |\n\n**Relationship:** Many-to-One with Application (applicationId → Application.id)\n\n---\n\n## **7. Employee Object**\n**Description:** HR team members and hiring managers\n\n| Property Name | Data Type | Required | Description |\n|--------------|-----------|----------|-------------|\n| id | String (Primary Key) | Yes | Unique employee identifier |\n| name | String | Yes | Full name |\n| role | String | Yes | Role (enum: HR, Manager, Finance, Technical, Executive) |\n| email | String | Yes | Email address |\n| department | String | No | Department name |\n\n---\n\n## **Enumerations (for reference)**\n\n### **StageType Enum Values:**\n- initialization\n- resume_review\n- phone_screening\n- manager_interview_1\n- manager_interview_2\n- technical_test\n- check_references\n- background_check\n- make_offer\n- reject\n- on_hold\n\n### **ApplicationStatus Enum Values:**\n- pending\n- in_progress\n- completed\n- rejected\n- on_hold\n- offered\n\n### **Priority Enum Values:**\n- low\n- medium\n- high\n\n### **EmployeeRole Enum Values:**\n- HR\n- Manager\n- Finance\n- Technical\n- Executive\n\n### **StageProgressStatus Enum Values:**\n- not_started\n- in_progress\n- completed\n- skipped\n\n---\n\n## **Object Relationships Summary:**\n\n```\nApplication (1) ──< (Many) Comment\nApplication (1) ──< (Many) Task\nApplication (1) ──< (Many) FileUpload\nApplication (1) ──< (Many) Interview\nApplication (1) ──< (Many) StageProgress\n```\n\n---\n\n## **Recommended Indexes:**\n\n1. **Application:** email, status, currentStage, department, submittedAt\n2. **Comment:** applicationId, timestamp\n3. **Task:** applicationId, assignedTo, completed, dueDate\n4. **FileUpload:** applicationId, uploadedAt\n5. **Interview:** applicationId, scheduledDate\n6. **StageProgress:** applicationId, stageId, status\n\n---\n\nThis structure provides a normalized database schema that supports all features of your HR Case Management System including candidate tracking, workflow management, task assignment, file uploads, interview scheduling, and comprehensive analytics."
+    "timestamp": "2026-05-28T07:46:30.761Z",
+    "result": "Perfect! Now let me create a summary of what has been implemented:\n\n## Summary: Error Logging System Implementation Complete ✅\n\nI've successfully implemented a comprehensive error logging and monitoring system for your HR Case Management application. Here's what was added:\n\n### **Components Created:**\n\n1. **Error Types & Interfaces** (`src/types/index.ts`)\n   - `ErrorLog` interface with all error properties\n   - `ErrorSeverity` type (low, medium, high, critical)\n   - `ErrorCategory` type (ui, api, validation, network, system, user_action)\n\n2. **ErrorLogger Service** (`src/utils/errorLogger.ts`)\n   - Central logging utility with localStorage persistence\n   - Automatic browser detection\n   - Statistics calculation\n   - Convenience methods for different error types\n   - Keeps last 500 errors to prevent storage overflow\n\n3. **ErrorContext** (`src/context/ErrorContext.tsx`)\n   - Global error state management\n   - Automatic global error handlers for:\n     - Unhandled promise rejections\n     - Global JavaScript errors\n   - Methods: logError, resolveError, deleteError, clearAllErrors\n\n4. **ErrorBoundary Component** (`src/components/ErrorBoundary.tsx`)\n   - Catches React component rendering errors\n   - Automatic error logging\n   - User-friendly error UI with recovery options\n   - Shows stack trace in development mode\n\n5. **ErrorDashboard Component** (`src/components/ErrorDashboard.tsx`)\n   - **Statistics Cards**: Total errors, unresolved, critical, high, last 24h\n   - **Filters**: By severity, category, and resolution status\n   - **Error Display**: Expandable cards with full details\n   - **Stack Traces**: Collapsible stack traces and metadata\n   - **Resolution Management**: Mark errors as resolved with notes\n   - **Actions**: Resolve, delete individual errors, clear all\n   - **CSV Export**: Download filtered error logs\n   - Beautiful UI matching your app's design\n\n### **Integration:**\n\n1. **App.tsx**: \n   - Wrapped app with `ErrorProvider` and `ErrorBoundary`\n   - Added `/errors` route for Error Dashboard\n\n2. **Dashboard.tsx**:\n   - Added red \"Errors\" button in header for easy access\n\n3. **ApplicationContext.tsx**:\n   - Error logging for localStorage failures\n   - Automatic error capture on load/save failures\n\n4. **SubmissionForm.tsx**:\n   - Validation error logging\n   - File upload error handling\n\n### **Features:**\n\n✅ **Automatic Error Capture**: Catches unhandled errors, promise rejections, and React component crashes\n✅ **Manual Logging**: Easy-to-use API for logging errors in your code\n✅ **Severity Levels**: Critical, High, Medium, Low\n✅ **Categories**: UI, API, Validation, Network, System, User Action\n✅ **Rich Context**: Stack traces, component names, user actions, metadata\n✅ **Error Dashboard**: Beautiful UI for viewing and managing errors\n✅ **Filtering**: By severity, category, and resolution status\n✅ **Resolution Tracking**: Mark errors as resolved with notes\n✅ **Statistics**: Real-time error metrics\n✅ **CSV Export**: Export filtered errors for analysis\n✅ **Persistence**: Stored in localStorage (last 500 errors)\n✅ **Performance**: Non-blocking, asynchronous logging\n\n### **Access:**\n\n- **Navigate to Error Dashboard**: Click \"Errors\" button on main Dashboard\n- **Direct URL**: `/errors`\n\n### **Usage Examples:**\n\n```typescript\n// Import convenience methods\nimport { logError, logValidationError } from '../utils/errorLogger';\n\n// Log a general error\nlogError('Operation failed', error, 'ComponentName');\n\n// Log validation error\nlogValidationError('Invalid email', 'FormComponent', { email: value });\n\n// Or use ErrorContext in components\nconst { logError } = useErrorContext();\nlogError('Custom error', { severity: 'high', category: 'api' });\n```\n\n### **Documentation:**\n\nCreated `ERROR_LOGGING_GUIDE.md` with:\n- Complete feature overview\n- Usage instructions\n- Code examples\n- Best practices\n- Troubleshooting guide\n\nThe error logging system is now fully integrated and ready to help you monitor and debug your application! 🎉"
   }
 ]

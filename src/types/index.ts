@@ -161,3 +161,27 @@ export const DEPARTMENTS = [
   'Human Resources',
   'Finance',
 ];
+
+// Error Logging Types
+export type ErrorSeverity = 'low' | 'medium' | 'high' | 'critical';
+export type ErrorCategory = 'ui' | 'api' | 'validation' | 'network' | 'system' | 'user_action';
+
+export interface ErrorLog {
+  id: string;
+  timestamp: Date;
+  severity: ErrorSeverity;
+  category: ErrorCategory;
+  message: string;
+  stack?: string;
+  componentName?: string;
+  userId?: string;
+  userAction?: string;
+  applicationId?: string;
+  url?: string;
+  browser?: string;
+  resolved: boolean;
+  resolvedAt?: Date;
+  resolvedBy?: string;
+  notes?: string;
+  metadata?: Record<string, any>;
+}

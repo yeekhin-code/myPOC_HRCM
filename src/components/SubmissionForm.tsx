@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApplicationContext } from '../context/ApplicationContext';
 import { CandidateInfo, AVAILABLE_ROLES, DEPARTMENTS } from '../types';
 import { useNavigate } from 'react-router-dom';
+import { logValidationError, logError } from '../utils/errorLogger';
 
 const SubmissionForm: React.FC = () => {
   const { addApplication, addFile } = useApplicationContext();
@@ -44,6 +45,16 @@ const SubmissionForm: React.FC = () => {
     if (!department) newErrors.department = 'Please select a department';
 
     setErrors(newErrors);
+
+    // Log validation errors
+    if (Object.keys(newErrors).length > 0) {
+      logValidationError(
+        'Application submission form validation failed',
+        'SubmissionForm',
+        { errors: newErrors, formData: { ...formData, email: formData.email ? '[REDACTED]' : '' } }
+      );
+    }
+
     return Object.keys(newErrors).length === 0;
   };
 
@@ -61,6 +72,13 @@ const SubmissionForm: React.FC = () => {
             url: url,
           }]);
         };
+        reader.onerror = () => {
+          logError(
+            `Failed to read file: ${file.name}`,
+            new Error('FileReader error'),
+            'SubmissionForm'
+          );
+        };
         reader.readAsDataURL(file);
       });
     }
@@ -77,7 +95,7 @@ const SubmissionForm: React.FC = () => {
         candidateInfo: formData,
         roleAppliedFor,
         department,
-        currentStage: 'resume_review',
+        currentStage: 'resume_review' as const,
         status: 'pending' as const,
         comments: [],
         tasks: [],

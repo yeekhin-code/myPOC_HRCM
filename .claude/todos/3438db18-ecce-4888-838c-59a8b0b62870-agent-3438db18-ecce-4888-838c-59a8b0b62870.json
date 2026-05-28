@@ -1,0 +1,37 @@
+[
+  {
+    "content": "Create Analytics types and data structures",
+    "status": "completed",
+    "activeForm": "Creating Analytics types and data structures"
+  },
+  {
+    "content": "Build Analytics Dashboard component with charts",
+    "status": "completed",
+    "activeForm": "Building Analytics Dashboard component with charts"
+  },
+  {
+    "content": "Add metrics calculation utilities",
+    "status": "completed",
+    "activeForm": "Adding metrics calculation utilities"
+  },
+  {
+    "content": "Create filter and export functionality",
+    "status": "completed",
+    "activeForm": "Creating filter and export functionality"
+  },
+  {
+    "content": "Add route for Analytics page",
+    "status": "completed",
+    "activeForm": "Adding route for Analytics page"
+  },
+  {
+    "content": "Add navigation to Analytics from Dashboard",
+    "status": "completed",
+    "activeForm": "Adding navigation to Analytics from Dashboard"
+  },
+  {
+    "content": "Test analytics features and verify accuracy",
+    "status": "in_progress",
+    "activeForm": "Testing analytics features and verifying accuracy"
+  }
+]
