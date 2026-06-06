@@ -9,10 +9,13 @@ A comprehensive case management application for HR teams to review and process j
 - **HR Dashboard** - View, filter, sort, and manage all applications
 - **Review Interface** - Detailed review form with multiple tabs for efficient processing
 - **Workflow Management** - Multi-stage process with skip/revisit capabilities
-- **File Management** - Upload and manage candidate documents
+- **Interview Scheduling** - Calendar integration for scheduling candidate interviews
+- **File Management** - Upload and manage candidate documents with cover letters
 - **Comments System** - Add notes and observations at any stage
-- **Task Assignment** - Assign and track tasks to different employees
+- **Task Assignment** - Assign and track tasks to different employees and stages
 - **Status Tracking** - Real-time application status and priority management
+- **Advanced Analytics** - Comprehensive reporting with metrics, trends, and visualizations
+- **Error Monitoring** - Built-in error logging dashboard for system health monitoring
 
 📋 **Workflow Stages**
 1. **Initialization** - Form submission by candidate
@@ -49,14 +52,21 @@ A comprehensive case management application for HR teams to review and process j
     ├── index.css
     ├── vite-env.d.ts
     ├── types/
-    │   └── index.ts              # TypeScript type definitions
+    │   └── index.ts                 # TypeScript type definitions
     ├── context/
-    │   └── ApplicationContext.tsx # Global state management
+    │   ├── ApplicationContext.tsx   # Application state management
+    │   └── ErrorContext.tsx         # Error logging state management
+    ├── utils/
+    │   └── errorLogger.ts           # Error logging utility
     └── components/
-        ├── Dashboard.tsx          # HR dashboard with filters
-        ├── SubmissionForm.tsx     # Candidate application form
-        ├── ReviewForm.tsx         # Comprehensive review interface
-        └── StageWorkflow.tsx      # Workflow stage management
+        ├── Dashboard.tsx            # HR dashboard with filters
+        ├── SubmissionForm.tsx       # Candidate application form
+        ├── ReviewForm.tsx           # Comprehensive review interface
+        ├── StageWorkflow.tsx        # Workflow stage management
+        ├── InterviewScheduler.tsx   # Interview scheduling modal
+        ├── Analytics.tsx            # Advanced analytics dashboard
+        ├── ErrorDashboard.tsx       # Error monitoring dashboard
+        └── ErrorBoundary.tsx        # React error boundary
 ```
 
 ## Installation
@@ -94,6 +104,46 @@ Preview production build:
 ```bash
 npm run preview
 ```
+
+## Deployment
+
+This application is configured for automatic deployment to GitHub Pages.
+
+### Quick Deployment to GitHub Pages
+
+1. **Enable GitHub Pages:**
+   - Go to **Settings** → **Pages** in your repository
+   - Under **Source**, select **GitHub Actions**
+
+2. **Push to Main Branch:**
+   ```bash
+   git add .
+   git commit -m "Deploy to GitHub Pages"
+   git push origin main
+   ```
+
+3. **Access Your Site:**
+   - Your site will be live at: `https://<username>.github.io/<repo-name>/`
+   - Deployment typically takes 2-3 minutes
+
+### Automatic Deployment
+
+The repository includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) that:
+- Automatically deploys on every push to `main` or `master` branch
+- Sets `VITE_BASE_PATH=/<repo-name>/` for correct routing
+- Builds and uploads the application to GitHub Pages
+
+### Manual Deployment
+
+For manual deployment or other hosting platforms:
+```bash
+# Build for production
+VITE_BASE_PATH=/your-repo-name/ npm run build
+
+# The dist folder contains your production-ready application
+```
+
+For detailed deployment instructions, troubleshooting, and alternative platforms, see [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 ## Technology Stack
 

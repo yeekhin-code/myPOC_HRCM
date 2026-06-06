@@ -1,0 +1,95 @@
+2026-06-06T06:44:43.967Z [ERROR] Failed to save config with lock: Error: ENOENT: no such file or directory, lstat '/home/node/.claude.json'
+2026-06-06T06:44:43.969Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.101.1780728283969
+2026-06-06T06:44:43.969Z [DEBUG] Setting permissions for new file: 600
+2026-06-06T06:44:43.970Z [DEBUG] Temp file written successfully, size: 50 bytes
+2026-06-06T06:44:43.970Z [DEBUG] Renaming /home/node/.claude.json.tmp.101.1780728283969 to /home/node/.claude.json
+2026-06-06T06:44:43.971Z [DEBUG] File /home/node/.claude.json written atomically
+2026-06-06T06:44:44.086Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.101.1780728284086
+2026-06-06T06:44:44.086Z [DEBUG] Preserving file permissions: 100600
+2026-06-06T06:44:44.086Z [DEBUG] Temp file written successfully, size: 87 bytes
+2026-06-06T06:44:44.086Z [DEBUG] Applied original permissions to temp file
+2026-06-06T06:44:44.086Z [DEBUG] Renaming /home/node/.claude.json.tmp.101.1780728284086 to /home/node/.claude.json
+2026-06-06T06:44:44.087Z [DEBUG] File /home/node/.claude.json written atomically
+2026-06-06T06:44:44.091Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.101.1780728284091
+2026-06-06T06:44:44.091Z [DEBUG] Preserving file permissions: 100600
+2026-06-06T06:44:44.092Z [DEBUG] Temp file written successfully, size: 122 bytes
+2026-06-06T06:44:44.092Z [DEBUG] Applied original permissions to temp file
+2026-06-06T06:44:44.092Z [DEBUG] Renaming /home/node/.claude.json.tmp.101.1780728284091 to /home/node/.claude.json
+2026-06-06T06:44:44.092Z [DEBUG] File /home/node/.claude.json written atomically
+2026-06-06T06:44:44.096Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.101.1780728284096
+2026-06-06T06:44:44.096Z [DEBUG] Preserving file permissions: 100600
+2026-06-06T06:44:44.097Z [DEBUG] Temp file written successfully, size: 159 bytes
+2026-06-06T06:44:44.097Z [DEBUG] Applied original permissions to temp file
+2026-06-06T06:44:44.097Z [DEBUG] Renaming /home/node/.claude.json.tmp.101.1780728284096 to /home/node/.claude.json
+2026-06-06T06:44:44.097Z [DEBUG] File /home/node/.claude.json written atomically
+2026-06-06T06:44:44.114Z [DEBUG] [LSP MANAGER] initializeLspServerManager() called
+2026-06-06T06:44:44.115Z [DEBUG] [LSP MANAGER] Created manager instance, state=pending
+2026-06-06T06:44:44.115Z [DEBUG] [LSP MANAGER] Starting async initialization (generation 1)
+2026-06-06T06:44:44.126Z [DEBUG] [STARTUP] Loading MCP configs...
+2026-06-06T06:44:44.127Z [DEBUG] Found 0 plugins (0 enabled, 0 disabled)
+2026-06-06T06:44:44.127Z [DEBUG] Total LSP servers loaded: 0
+2026-06-06T06:44:44.127Z [DEBUG] [LSP SERVER MANAGER] getAllLspServers returned 0 server(s)
+2026-06-06T06:44:44.127Z [DEBUG] LSP manager initialized with 0 servers
+2026-06-06T06:44:44.127Z [DEBUG] LSP server manager initialized successfully
+2026-06-06T06:44:44.128Z [DEBUG] LSP notification handlers registered successfully for all 0 server(s)
+2026-06-06T06:44:44.128Z [DEBUG] [STARTUP] MCP configs loaded in 2ms
+2026-06-06T06:44:44.137Z [DEBUG] [STARTUP] Running setup()...
+2026-06-06T06:44:44.147Z [DEBUG] Stats cache stale (2026-05-27), processing 2026-05-28 to 2026-06-05 in background
+2026-06-06T06:44:44.528Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/home/node/.claude/skills, project=[/home/node/txai-projects/project/.claude/skills]
+2026-06-06T06:44:44.820Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-06-06T06:44:45.071Z [DEBUG] Writing to temp file: /home/node/.claude/todos/fcde583f-99c3-4aad-af9f-21e9bb835f53-agent-fcde583f-99c3-4aad-af9f-21e9bb835f53.json.tmp.101.1780728285071
+2026-06-06T06:44:45.075Z [DEBUG] Temp file written successfully, size: 2 bytes
+2026-06-06T06:44:45.075Z [DEBUG] Renaming /home/node/.claude/todos/fcde583f-99c3-4aad-af9f-21e9bb835f53-agent-fcde583f-99c3-4aad-af9f-21e9bb835f53.json.tmp.101.1780728285071 to /home/node/.claude/todos/fcde583f-99c3-4aad-af9f-21e9bb835f53-agent-fcde583f-99c3-4aad-af9f-21e9bb835f53.json
+2026-06-06T06:44:45.076Z [DEBUG] File /home/node/.claude/todos/fcde583f-99c3-4aad-af9f-21e9bb835f53-agent-fcde583f-99c3-4aad-af9f-21e9bb835f53.json written atomically
+2026-06-06T06:44:45.080Z [DEBUG] getPluginSkills: Processing 0 enabled plugins
+2026-06-06T06:44:45.080Z [DEBUG] Total plugin skills loaded: 0
+2026-06-06T06:44:45.080Z [DEBUG] Total plugin commands loaded: 0
+2026-06-06T06:44:45.080Z [DEBUG] Registered 0 hooks from 0 plugins
+2026-06-06T06:44:45.222Z [DEBUG] [STARTUP] setup() completed in 1085ms
+2026-06-06T06:44:45.222Z [DEBUG] [STARTUP] Loading commands and agents...
+2026-06-06T06:44:45.228Z [DEBUG] Total plugin agents loaded: 0
+2026-06-06T06:44:45.230Z [DEBUG] Skipping duplicate skill 'authenticating-foundry-apps' from projectSettings (same inode already loaded from userSettings)
+2026-06-06T06:44:45.230Z [DEBUG] Skipping duplicate skill 'configuring-vite-environments' from projectSettings (same inode already loaded from userSettings)
+2026-06-06T06:44:45.230Z [DEBUG] Skipping duplicate skill 'database-integration' from projectSettings (same inode already loaded from userSettings)
+2026-06-06T06:44:45.230Z [DEBUG] Skipping duplicate skill 'documenting-projects' from projectSettings (same inode already loaded from userSettings)
+2026-06-06T06:44:45.230Z [DEBUG] Skipping duplicate skill 'integrating-foundry-services' from projectSettings (same inode already loaded from userSettings)
+2026-06-06T06:44:45.230Z [DEBUG] Skipping duplicate skill 'managing-services' from projectSettings (same inode already loaded from userSettings)
+2026-06-06T06:44:45.230Z [DEBUG] Deduplicated 6 skills (same inode)
+2026-06-06T06:44:45.230Z [DEBUG] Loaded 6 unique skills (managed: 0, user: 6, project: 6, legacy commands: 0)
+2026-06-06T06:44:45.230Z [DEBUG] getSkills returning: 6 skill dir commands, 0 plugin skills
+2026-06-06T06:44:45.231Z [DEBUG] [STARTUP] Commands and agents loaded in 9ms
+2026-06-06T06:44:45.313Z [DEBUG] MCP server "binary-file-processor": Starting connection with timeout of 30000ms
+2026-06-06T06:44:45.424Z [DEBUG] MCP server "voltmxMcpServer": Starting connection with timeout of 30000ms
+2026-06-06T06:44:45.449Z [DEBUG] Writing to temp file: /home/node/.claude.json.tmp.101.1780728285449
+2026-06-06T06:44:45.449Z [DEBUG] Preserving file permissions: 100600
+2026-06-06T06:44:45.449Z [DEBUG] Temp file written successfully, size: 227 bytes
+2026-06-06T06:44:45.450Z [DEBUG] Applied original permissions to temp file
+2026-06-06T06:44:45.450Z [DEBUG] Renaming /home/node/.claude.json.tmp.101.1780728285449 to /home/node/.claude.json
+2026-06-06T06:44:45.450Z [DEBUG] File /home/node/.claude.json written atomically
+2026-06-06T06:44:46.331Z [DEBUG] MCP server "voltmxMcpServer": Successfully connected to undefined server in 993ms
+2026-06-06T06:44:46.331Z [DEBUG] MCP server "voltmxMcpServer": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":true,"serverVersion":{"name":"voltmx-mcp-server","version":"1.0.0"}}
+2026-06-06T06:44:46.332Z [ERROR] MCP server "voltmxMcpServer" Server stderr: Configuration loaded successfully
+VoltMX MCP Server running on stdio
+2026-06-06T06:44:46.335Z [DEBUG] Git remote URL: null
+2026-06-06T06:44:46.335Z [DEBUG] No git remote URL found
+2026-06-06T06:44:46.335Z [DEBUG] Not in a GitHub repository, skipping path mapping update
+2026-06-06T06:44:47.042Z [DEBUG] Creating shell snapshot for zsh (/usr/bin/zsh)
+2026-06-06T06:44:47.042Z [DEBUG] Looking for shell config file: /home/node/.zshrc
+2026-06-06T06:44:47.042Z [DEBUG] Shell config file not found: /home/node/.zshrc, creating snapshot with Claude Code defaults only
+2026-06-06T06:44:47.042Z [DEBUG] Snapshots directory: /home/node/.claude/shell-snapshots
+2026-06-06T06:44:47.045Z [DEBUG] Creating snapshot at: /home/node/.claude/shell-snapshots/snapshot-zsh-1780728287042-xdbri9.sh
+2026-06-06T06:44:47.045Z [DEBUG] Shell binary exists: true
+2026-06-06T06:44:47.045Z [DEBUG] Execution timeout: 10000ms
+2026-06-06T06:44:47.124Z [DEBUG] Ripgrep first use test: PASSED (mode=builtin, path=/usr/src/app/node_modules/@anthropic-ai/claude-agent-sdk/vendor/ripgrep/x64-linux/rg)
+2026-06-06T06:44:47.138Z [DEBUG] Watching for changes in skill directories: /home/node/.claude/skills, /home/node/txai-projects/project/.claude/skills...
+2026-06-06T06:44:47.150Z [DEBUG] MCP server "binary-file-processor": Successfully connected to undefined server in 1910ms
+2026-06-06T06:44:47.150Z [DEBUG] MCP server "binary-file-processor": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"binary-file-processor","version":"1.0.0"}}
+2026-06-06T06:44:47.155Z [DEBUG] Getting matching hook commands for SubagentStart with query: Explore
+2026-06-06T06:44:47.155Z [DEBUG] Found 0 hook matchers in settings
+2026-06-06T06:44:47.155Z [DEBUG] Matched 0 unique hooks for query "Explore" (0 before deduplication)
+2026-06-06T06:44:47.155Z [DEBUG] Getting matching hook commands for SubagentStart with query: Plan
+2026-06-06T06:44:47.155Z [DEBUG] Found 0 hook matchers in settings
+2026-06-06T06:44:47.155Z [DEBUG] Matched 0 unique hooks for query "Plan" (0 before deduplication)
+2026-06-06T06:44:47.155Z [DEBUG] Getting matching hook commands for SubagentStart with query: Bash
+2026-06-06T06:44:47.155Z [DEBUG] Found 0 hook matchers in settings
+2026-06-06T06:44:47.155Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
